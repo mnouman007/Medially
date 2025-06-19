@@ -1,0 +1,44 @@
+import {TextStyle} from 'react-native';
+
+export const Fonts: {[key: string]: TextStyle} = {
+  F24: {
+    fontSize: 24,
+    fontFamily: 'Roboto-Bold',
+  },
+  F14: {
+    fontSize: 14,
+    fontFamily: 'Roboto-Bold',
+  },
+  F144: {
+    fontSize: 14,
+    fontWeight: '400',
+  },
+  F206: {
+    fontSize: 22,
+    // fontWeight: '600',
+  },
+  F32: {
+    fontSize: 32,
+    fontWeight: '700',
+  },
+  TextCenter: {
+    textAlign: 'center',
+  },
+  JustyCenter: {
+    justifyContent: 'center',
+  },
+  AlignCenter: {
+    alignItems: 'center',
+  },
+  BothCenter: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flexDirection: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+};
+
+export const appStyle = {Fonts};
+export default appStyle;
