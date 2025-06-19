@@ -13,11 +13,12 @@ import images from '@src/assets/images';
 import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
 import CustomInput from '@src/components/CustomInput';
-import localizedStrings from '@src/constants/Strings';
+import localizedStrings, { STRINGS } from '@src/constants/Strings';
 import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
+import { Fonts } from '@src/theme/GlobalStyle';
 
-const SigninScreen = ({navigation}) => {
+const SigninScreen = ({ navigation }) => {
   const { colors } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,7 +27,7 @@ const SigninScreen = ({navigation}) => {
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       style={{ flex: 1 }}
     >
       <ScrollView
@@ -35,16 +36,22 @@ const SigninScreen = ({navigation}) => {
       >
         <View style={[styles.Main, { backgroundColor: colors.background }]}>
           <View style={styles.logoContainer}>
-            <Image style={styles.logoStyle} resizeMode='contain' source={images.Logo} />
+            <Image
+              style={styles.logoStyle}
+              resizeMode="contain"
+              source={images.Logo}
+            />
           </View>
 
           <View style={styles.SignContainer}>
-            <CustomText stringKey="SignIn" type="large" style={{ textAlign: 'center' }} />
+            <CustomText
+              stringKey="SignIn"
+              style={[Fonts.large, { textAlign: 'center', color: colors.text }]}
+            />
           </View>
 
           <View style={styles.InputContainers}>
             <View>
-              <CustomText stringKey="Email" type="heading" style={{ marginLeft: 10 }} />
               <CustomInput
                 placeholder={localizedStrings.EnterEmailAddress}
                 Value={email}
@@ -53,61 +60,62 @@ const SigninScreen = ({navigation}) => {
                 returnkeytype="next"
                 onChange={value => setEmail(value)}
                 onsubmitediting={() => passwordRef.current?.focus()}
+                title="Email"
               />
             </View>
 
-            <View style={styles.PasswordContainer}>
-              <CustomText stringKey="Password" type="heading" style={{ marginLeft: 10 }} />
-              <PasswordInput
-                value={password}
-                placeholder={localizedStrings.EnterPassword}
-                onChangeText={value => setPassword(value)}
-                reference={passwordRef}
-                returnKeyType='done'
-                onSubmitEditing={()=>{}}
-              />
-            </View>
+            <PasswordInput
+              value={password}
+              placeholder={localizedStrings.EnterPassword}
+              onChangeText={value => setPassword(value)}
+              reference={passwordRef}
+              returnKeyType="done"
+              onSubmitEditing={() => {}}
+              title="Password"
+            />
 
             <TouchableOpacity
               style={styles.ForgotContainer}
               onPress={() => {}}
               hitSlop={styles.HitSlop}
             >
-              <CustomText stringKey="ForgotPassword" type="small" />
+              <CustomText
+                stringKey="ForgotPassword"
+                style={[Fonts.small, { marginTop: -12, color: colors.text }]}
+              />
             </TouchableOpacity>
           </View>
 
           <View style={styles.buttonContainer}>
-            <CustomButton onPress={() => {navigation.navigate("SignUpScreen")}} title={localizedStrings.SignIn} type="primary" />
+            <CustomButton
+              onPress={() => {
+                navigation.navigate(STRINGS.SignUpScreen);
+              }}
+              title={localizedStrings.SignIn}
+              type="primary"
+            />
           </View>
 
           <View style={styles.DontHave}>
-            <CustomText type="heading" stringKey="DontHaveAccount" />
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
+            <CustomText
+              style={[Fonts.heading, { color: colors.text }]}
+              stringKey="DontHaveAccount"
+            />
+            <TouchableOpacity
+              activeOpacity={0.7}
+              hitSlop={styles.HitSlop}
+              onPress={() => {
+                navigation.navigate(STRINGS.SignUpScreen);
+              }}
+            >
               <CustomText
-                type='custom'
                 stringKey="SignUp"
-                style={{color: colors.accent, fontSize: 18, fontFamily:'Nunito-Bold'}}
-              />
-            </TouchableOpacity>
-          </View>
-
-          <View
-            style={styles.termsContainer} >
-            <CustomText type="heading" stringKey="AgreeOur" />
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
-              <CustomText
-                type='custom'
-                stringKey="TermsOfService"
-                style={{ color: colors.accent ,fontSize:16, fontFamily:'Nunito-Bold'}}
-              />
-            </TouchableOpacity>
-            <Text style={[styles.And, { color: colors.text }]}> & </Text>
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
-              <CustomText
-                type='custom'
-                stringKey="PrivacyPolicy"
-                style={{ color: colors.accent , fontSize:16, fontFamily:'Nunito-Bold'}}
+                style={[
+                  Fonts.F18,
+                  {
+                    color: colors.accent,
+                  },
+                ]}
               />
             </TouchableOpacity>
           </View>
@@ -119,62 +127,59 @@ const SigninScreen = ({navigation}) => {
 
 export default SigninScreen;
 
-
 const styles = StyleSheet.create({
-    Main:{
-        flex:1,
-        padding:16,
-    },
-    logoStyle:{
-        height:99.524658203125,
-        width:162.200927734375,
-    },
-    logoContainer:{
-        flex:0.3, 
-        justifyContent:'flex-end', 
-        alignItems:'center',
-
-    },
-    SignContainer:{
-        flex:0.1,
-    },
-    InputContainers:{
-        flex:0.1,
-    },
-    PasswordContainer:{
-        marginTop:25,
-    },
-    ForgotContainer:{
-        marginVertical:15,
-       alignSelf:'flex-end',
-
-    },
-    HitSlop:{
-        top:10,
-        bottom:10,
-        left:10,
-        right:10,
-    },
-    DontHave:{
-       flexDirection:'row',
-       alignItems:'flex-start', 
-       justifyContent:'center',
-       flex:0.2,
-    },
-    buttonContainer:{
-        flex:0.05,
-    },
-    And:{
-        fontSize:16,
-         fontFamily:'Nunito-Bold',
-         
-    },
-    termsContainer:{
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              alignItems: 'center',
-              paddingHorizontal: 20,
-              flex:0.3,
-            }
-})
+  Main: {
+    flex: 1,
+    padding: 16,
+  },
+  logoStyle: {
+    height: 99,
+    width: 162,
+  },
+  logoContainer: {
+    flex: 0.3,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  SignContainer: {
+    flex: 0.1,
+  },
+  InputContainers: {
+    flex: 0.1,
+  },
+  PasswordContainer: {
+    marginTop: 25,
+  },
+  ForgotContainer: {
+    marginVertical: 15,
+    alignSelf: 'flex-end',
+  },
+  HitSlop: {
+    top: 10,
+    bottom: 10,
+    left: 10,
+    right: 10,
+  },
+  DontHave: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    flex: 0.2,
+  },
+  buttonContainer: {
+    flex: 0.05,
+  },
+  And: {
+    fontSize: 16,
+    fontFamily: 'Nunito-Bold',
+  },
+  termsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    flex: 0.3,
+  },
+  signupText: { fontSize: 18, fontFamily: 'Nunito-Bold' },
+});

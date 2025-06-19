@@ -1,10 +1,5 @@
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import React, {useState} from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
 import { useTheme } from '@src/theme/ThemeContext';
 interface CustomButton {
   onPress?: () => void;
@@ -26,26 +21,42 @@ const CustomButton: React.FC<CustomButton> = ({
   TextStyle,
   disable,
 }) => {
- const {colors} = useTheme();
+  const { colors } = useTheme();
   return (
     <View>
       {type === 'primary' ? (
         <TouchableOpacity
+          activeOpacity={0.7}
           disabled={disable}
-          style={[styles.Button, Buttonstyle,{backgroundColor:colors.accent}]}
+          style={[
+            styles.Button,
+            Buttonstyle,
+            { backgroundColor: colors.accent },
+          ]}
           onPress={() => {
             onPress();
-          }}>
-          <Text style={[styles.Text, TextStyle,{color:colors.text}]}>{title} </Text>
+          }}
+        >
+          <Text style={[styles.Text, TextStyle, { color: colors.text }]}>
+            {title}{' '}
+          </Text>
         </TouchableOpacity>
-      )  : (
+      ) : (
         <TouchableOpacity
+          activeOpacity={0.7}
           disabled={disable}
-          style={[styles.Button, Buttonstyle,{backgroundColor:colors.accent}]}
+          style={[
+            styles.Button,
+            Buttonstyle,
+            { backgroundColor: colors.accent },
+          ]}
           onPress={() => {
             onPress();
-          }}>
-          <Text style={[styles.Text, TextStyle,{color:colors.text}]}>{title} </Text>
+          }}
+        >
+          <Text style={[styles.Text, TextStyle, { color: colors.text }]}>
+            {title}{' '}
+          </Text>
         </TouchableOpacity>
       )}
     </View>
@@ -56,7 +67,7 @@ export default CustomButton;
 
 const styles = StyleSheet.create({
   Button: {
-     padding:10,
+    padding: 10,
     height: 54,
     width: '100%',
     justifyContent: 'center',
@@ -69,9 +80,8 @@ const styles = StyleSheet.create({
     width: 8,
   },
   Text: {
-  fontSize:18,
-  fontFamily:'Nunito-Bold',
-  
+    fontSize: 18,
+    fontFamily: 'Nunito-Bold',
   },
   PrimaryButton: {
     backgroundColor: 'white',
@@ -101,19 +111,18 @@ const styles = StyleSheet.create({
   SecondaryButton: {
     alignItems: 'center',
     borderWidth: 1,
-   
+
     paddingVertical: 15,
     borderRadius: 12,
     marginVertical: 5,
   },
   SecondaryText: {
-    
     fontSize: 14,
     fontFamily: 'Roboto-Bold',
   },
   ProfileButton: {
     borderWidth: 1,
-    
+
     padding: 10,
     flexDirection: 'row',
     alignItems: 'center',

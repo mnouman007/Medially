@@ -8,65 +8,55 @@
 
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-Medially.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-Medially.a */; };
-		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		47486F2EA0164421B95F5C53 /* Nunito-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */; };
-		FDC1D8307A1B4EB997C26717 /* Nunito-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */; };
-		AAC7F5A3E7B84031A57DFF20 /* Nunito-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */; };
 		0E5D9BC2C1B948BFAE62ED97 /* Nunito-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9D4A3937B7784941B59505D6 /* Nunito-BoldItalic.ttf */; };
-		80F78738759341819E34236D /* Nunito-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */; };
-		8CB177F76DC1436389208CEA /* Nunito-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */; };
-		EE3D0D64C57540DC979602A8 /* Nunito-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */; };
-		ADA424C442794F4F86037FE4 /* Nunito-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */; };
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1F67CF6E70A843F39CAC6CE0 /* Nunito-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */; };
+		238493603487DFEB85FCBA83 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		2BA14E5A193D4325AFBF0ED3 /* Nunito-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */; };
 		390158A996B9447D8D42DF6F /* Nunito-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 313F74B8EA434DDB99D867AE /* Nunito-Italic.ttf */; };
+		47486F2EA0164421B95F5C53 /* Nunito-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */; };
 		5771279399C94BFA9806FF9B /* Nunito-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 314FE56FFA3F4D66978DB371 /* Nunito-Light.ttf */; };
 		60536598F0AF485BA39692C5 /* Nunito-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 52909D21B8E84B8EA2904D03 /* Nunito-LightItalic.ttf */; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		80F78738759341819E34236D /* Nunito-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		8562432EDE934C9D89DC5F8D /* Nunito-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CF5066845F1E4C1981FA9740 /* Nunito-Medium.ttf */; };
-		92820732E24349C9A66C3A57 /* Nunito-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */; };
-		2BA14E5A193D4325AFBF0ED3 /* Nunito-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */; };
-		1F67CF6E70A843F39CAC6CE0 /* Nunito-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */; };
 		856DCD6239154CA799BB5C62 /* Nunito-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5408BB0F380D4D938294BBF9 /* Nunito-SemiBoldItalic.ttf */; };
+		8CB177F76DC1436389208CEA /* Nunito-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */; };
+		92820732E24349C9A66C3A57 /* Nunito-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */; };
+		AAC7F5A3E7B84031A57DFF20 /* Nunito-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */; };
+		ADA424C442794F4F86037FE4 /* Nunito-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */; };
+		EE3D0D64C57540DC979602A8 /* Nunito-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */; };
+		FDC1D8307A1B4EB997C26717 /* Nunito-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		00E356F41AD99517003FC87E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = Medially;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Medially.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Medially.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Medially/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Medially/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Medially/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Black.ttf"; path = "../src/assets/fonts/Nunito-Black.ttf"; sourceTree = "<group>"; };
+		26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Regular.ttf"; path = "../src/assets/fonts/Nunito-Regular.ttf"; sourceTree = "<group>"; };
+		303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/Nunito-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		313F74B8EA434DDB99D867AE /* Nunito-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Italic.ttf"; path = "../src/assets/fonts/Nunito-Italic.ttf"; sourceTree = "<group>"; };
+		314FE56FFA3F4D66978DB371 /* Nunito-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Light.ttf"; path = "../src/assets/fonts/Nunito-Light.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-Medially.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Medially.debug.xcconfig"; path = "Target Support Files/Pods-Medially/Pods-Medially.debug.xcconfig"; sourceTree = "<group>"; };
+		4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-BlackItalic.ttf"; path = "../src/assets/fonts/Nunito-BlackItalic.ttf"; sourceTree = "<group>"; };
+		52909D21B8E84B8EA2904D03 /* Nunito-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-LightItalic.ttf"; path = "../src/assets/fonts/Nunito-LightItalic.ttf"; sourceTree = "<group>"; };
+		5408BB0F380D4D938294BBF9 /* Nunito-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-SemiBoldItalic.ttf"; path = "../src/assets/fonts/Nunito-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-Medially.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Medially.release.xcconfig"; path = "Target Support Files/Pods-Medially/Pods-Medially.release.xcconfig"; sourceTree = "<group>"; };
+		598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-SemiBold.ttf"; path = "../src/assets/fonts/Nunito-SemiBold.ttf"; sourceTree = "<group>"; };
+		5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-ExtraBold.ttf"; path = "../src/assets/fonts/Nunito-ExtraBold.ttf"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Medially.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Medially.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Medially/AppDelegate.swift; sourceTree = "<group>"; };
+		7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Bold.ttf"; path = "../src/assets/fonts/Nunito-Bold.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Medially/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		9D4A3937B7784941B59505D6 /* Nunito-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-BoldItalic.ttf"; path = "../src/assets/fonts/Nunito-BoldItalic.ttf"; sourceTree = "<group>"; };
+		A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-MediumItalic.ttf"; path = "../src/assets/fonts/Nunito-MediumItalic.ttf"; sourceTree = "<group>"; };
+		CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-ExtraLight.ttf"; path = "../src/assets/fonts/Nunito-ExtraLight.ttf"; sourceTree = "<group>"; };
+		CF5066845F1E4C1981FA9740 /* Nunito-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-Medium.ttf"; path = "../src/assets/fonts/Nunito-Medium.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */ = {isa = PBXFileReference; name = "Nunito-Black.ttf"; path = "../src/assets/fonts/Nunito-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-BlackItalic.ttf"; path = "../src/assets/fonts/Nunito-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */ = {isa = PBXFileReference; name = "Nunito-Bold.ttf"; path = "../src/assets/fonts/Nunito-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		9D4A3937B7784941B59505D6 /* Nunito-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-BoldItalic.ttf"; path = "../src/assets/fonts/Nunito-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Nunito-ExtraBold.ttf"; path = "../src/assets/fonts/Nunito-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-ExtraBoldItalic.ttf"; path = "../src/assets/fonts/Nunito-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Nunito-ExtraLight.ttf"; path = "../src/assets/fonts/Nunito-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-ExtraLightItalic.ttf"; path = "../src/assets/fonts/Nunito-ExtraLightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		313F74B8EA434DDB99D867AE /* Nunito-Italic.ttf */ = {isa = PBXFileReference; name = "Nunito-Italic.ttf"; path = "../src/assets/fonts/Nunito-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		314FE56FFA3F4D66978DB371 /* Nunito-Light.ttf */ = {isa = PBXFileReference; name = "Nunito-Light.ttf"; path = "../src/assets/fonts/Nunito-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		52909D21B8E84B8EA2904D03 /* Nunito-LightItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-LightItalic.ttf"; path = "../src/assets/fonts/Nunito-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		CF5066845F1E4C1981FA9740 /* Nunito-Medium.ttf */ = {isa = PBXFileReference; name = "Nunito-Medium.ttf"; path = "../src/assets/fonts/Nunito-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-MediumItalic.ttf"; path = "../src/assets/fonts/Nunito-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */ = {isa = PBXFileReference; name = "Nunito-Regular.ttf"; path = "../src/assets/fonts/Nunito-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */ = {isa = PBXFileReference; name = "Nunito-SemiBold.ttf"; path = "../src/assets/fonts/Nunito-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		5408BB0F380D4D938294BBF9 /* Nunito-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "Nunito-SemiBoldItalic.ttf"; path = "../src/assets/fonts/Nunito-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Nunito-ExtraLightItalic.ttf"; path = "../src/assets/fonts/Nunito-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,14 +71,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356F01AD99517003FC87E /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				00E356F11AD99517003FC87E /* Info.plist */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
 		13B07FAE1A68108700A75B9A /* Medially */ = {
 			isa = PBXGroup;
 			children = (
@@ -108,6 +90,30 @@
 				5DCACB8F33CDC322A6C60F78 /* libPods-Medially.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		41558D6AB5EF4614970FA096 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */,
+				4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */,
+				7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */,
+				9D4A3937B7784941B59505D6 /* Nunito-BoldItalic.ttf */,
+				5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */,
+				303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */,
+				CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */,
+				F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */,
+				313F74B8EA434DDB99D867AE /* Nunito-Italic.ttf */,
+				314FE56FFA3F4D66978DB371 /* Nunito-Light.ttf */,
+				52909D21B8E84B8EA2904D03 /* Nunito-LightItalic.ttf */,
+				CF5066845F1E4C1981FA9740 /* Nunito-Medium.ttf */,
+				A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */,
+				26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */,
+				598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */,
+				5408BB0F380D4D938294BBF9 /* Nunito-SemiBoldItalic.ttf */,
+			);
+			name = Resources;
+			path = "";
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -148,30 +154,6 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		41558D6AB5EF4614970FA096 /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				25427E202A03412DA77DF3D1 /* Nunito-Black.ttf */,
-				4E1D660286E34A359656391C /* Nunito-BlackItalic.ttf */,
-				7BFDC77BC386442EB674CF01 /* Nunito-Bold.ttf */,
-				9D4A3937B7784941B59505D6 /* Nunito-BoldItalic.ttf */,
-				5DB66F1358F24C0FBF41E1A2 /* Nunito-ExtraBold.ttf */,
-				303966390F5145F7A65457A7 /* Nunito-ExtraBoldItalic.ttf */,
-				CAB95F0CA8054BA1929FE1A0 /* Nunito-ExtraLight.ttf */,
-				F04B679883234C478093E607 /* Nunito-ExtraLightItalic.ttf */,
-				313F74B8EA434DDB99D867AE /* Nunito-Italic.ttf */,
-				314FE56FFA3F4D66978DB371 /* Nunito-Light.ttf */,
-				52909D21B8E84B8EA2904D03 /* Nunito-LightItalic.ttf */,
-				CF5066845F1E4C1981FA9740 /* Nunito-Medium.ttf */,
-				A6AD6B29711349F6B42222D8 /* Nunito-MediumItalic.ttf */,
-				26189A2A46CE44D8B9980AAB /* Nunito-Regular.ttf */,
-				598BB581305044D9B5DA59AB /* Nunito-SemiBold.ttf */,
-				5408BB0F380D4D938294BBF9 /* Nunito-SemiBoldItalic.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -229,13 +211,6 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		00E356EC1AD99517003FC87E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -258,6 +233,7 @@
 				2BA14E5A193D4325AFBF0ED3 /* Nunito-Regular.ttf in Resources */,
 				1F67CF6E70A843F39CAC6CE0 /* Nunito-SemiBold.ttf in Resources */,
 				856DCD6239154CA799BB5C62 /* Nunito-SemiBoldItalic.ttf in Resources */,
+				238493603487DFEB85FCBA83 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -348,14 +324,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* Medially */;
-			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
@@ -481,7 +449,14 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -546,7 +521,13 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

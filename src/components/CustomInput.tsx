@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   View,
   ViewStyle,
+  Text,
 } from 'react-native';
 import React, { useState } from 'react';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -25,7 +26,8 @@ interface InputText {
   Inputstyle?: ViewStyle;
   multiline?: boolean;
   type?: string;
-  maximumLength?:number;
+  maximumLength?: number;
+  title: string;
 }
 
 const CustomInput: React.FC<InputText> = ({
@@ -44,49 +46,63 @@ const CustomInput: React.FC<InputText> = ({
   Inputstyle,
   multiline,
   maximumLength,
+  title,
 }) => {
-  const {colors} = useTheme();
+  const { colors } = useTheme();
   return (
     <View>
       {type === 'email' ? (
-        <View style={[styles.Container, containerstyle,{borderColor:colors.text}]}>
-          <TextInput
-            style={[styles.input, Inputstyle ,{color:colors.text}]}
-            onChangeText={onChange}
-            value={Value}
-            placeholder={placeholder}
-            placeholderTextColor={'rgba(255, 255, 255, 0.41)'}
-            keyboardType={keyboardtype}
-            secureTextEntry={isSecure}
-            ref={reference}
-            returnKeyType={returnkeytype}
-            onSubmitEditing={onsubmitediting}
-            multiline={multiline}
-            autoCapitalize={keyboardtype == 'email-address' ? 'none' : 'words'}
-          />
-          
-        </View>
-      ) :
-     
-       (
-        <View style={[styles.passwordContainer, containerstyle,]}>
-          <TextInput
-            style={[styles.input, Inputstyle,]}
-            onChangeText={onChange}
-            value={Value}
-            textAlignVertical='top'
-            placeholderTextColor={'#8C8979'}
-            placeholder={placeholder}
-            keyboardType={keyboardtype}
-            secureTextEntry={isSecure}
-            ref={reference}
-            maxLength={maximumLength}
-            returnKeyType={returnkeytype}
-            onSubmitEditing={onsubmitediting}
-            multiline={multiline}
-            autoCapitalize={keyboardtype == 'email-address' ? 'none' : 'words'}
-          />
-        </View>
+        <>
+          <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+          <View
+            style={[
+              styles.Container,
+              containerstyle,
+              { borderColor: colors.text },
+            ]}
+          >
+            <TextInput
+              style={[styles.input, Inputstyle, { color: colors.text }]}
+              onChangeText={onChange}
+              value={Value}
+              placeholder={placeholder}
+              placeholderTextColor={'rgba(255, 255, 255, 0.41)'}
+              keyboardType={keyboardtype}
+              secureTextEntry={isSecure}
+              ref={reference}
+              returnKeyType={returnkeytype}
+              onSubmitEditing={onsubmitediting}
+              multiline={multiline}
+              autoCapitalize={
+                keyboardtype == 'email-address' ? 'none' : 'words'
+              }
+            />
+          </View>
+        </>
+      ) : (
+        <>
+          <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+          <View style={[styles.passwordContainer, containerstyle]}>
+            <TextInput
+              style={[styles.input, Inputstyle]}
+              onChangeText={onChange}
+              value={Value}
+              textAlignVertical="top"
+              placeholderTextColor={'#8C8979'}
+              placeholder={placeholder}
+              keyboardType={keyboardtype}
+              secureTextEntry={isSecure}
+              ref={reference}
+              maxLength={maximumLength}
+              returnKeyType={returnkeytype}
+              onSubmitEditing={onsubmitediting}
+              multiline={multiline}
+              autoCapitalize={
+                keyboardtype == 'email-address' ? 'none' : 'words'
+              }
+            />
+          </View>
+        </>
       )}
     </View>
   );
@@ -96,20 +112,22 @@ export default CustomInput;
 
 const styles = StyleSheet.create({
   Container: {
-    marginTop: 10,
+    marginTop: 2,
     paddingHorizontal: 10,
     paddingVertical: 3,
     width: '100%',
-    borderBottomWidth:1,
+    borderBottomWidth: 1,
+    marginBottom: 25,
   },
-  passwordContainer:{
-     marginTop: 10,
+  passwordContainer: {
+    marginTop: 2,
     paddingHorizontal: 10,
     paddingVertical: 3,
     width: '100%',
-    borderBottomWidth:1,
-    flexDirection:'row',
-    justifyContent:'space-between',
+    borderBottomWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 25,
   },
   EyeButton: {
     height: 14,
@@ -130,11 +148,10 @@ const styles = StyleSheet.create({
     top: 5,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    
   },
   input: {
-    
     height: 40,
     width: '100%',
   },
+  heading: { fontSize: 16, fontFamily: 'Nunito-Bold', marginLeft: 10 },
 });

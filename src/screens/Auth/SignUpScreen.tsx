@@ -17,13 +17,14 @@ import localizedStrings from '@src/constants/Strings';
 import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import PhoneInput from 'react-native-phone-input';
+import { Fonts } from '@src/theme/GlobalStyle';
 const countryPhoneLengths = {
   US: 10, // USA: 10 digits
   IN: 10, // India: 10 digits
   UK: 10, // UK: 10 digits
   PK: 10, // Pakistan: 11 digits
   AU: 9,
-   // Australia: 9 digits
+  // Australia: 9 digits
 };
 
 const SignUpScreen = ({ navigation }) => {
@@ -35,13 +36,11 @@ const SignUpScreen = ({ navigation }) => {
   const [phone, setPhone] = useState('');
   const [pass, setPass] = useState('');
   const [password, setPassword] = useState('');
-   const [formattedValue, setFormattedValue] = useState("")
-    const [error, setError] = useState({name: '', phone: ''});
+  const [formattedValue, setFormattedValue] = useState('');
+  const [error, setError] = useState({ name: '', phone: '' });
   const [countryCode, setCountryCode] = useState('US');
   const maxLength = countryPhoneLengths[countryCode] || 10;
-   const [value, setValue] = useState('');
-
-  
+  const [value, setValue] = useState('');
 
   const LastNameRef = useRef(null);
   const emailRef = useRef(null);
@@ -51,32 +50,41 @@ const SignUpScreen = ({ navigation }) => {
   const passwordRef = useRef(null);
   const phoneInput = useRef<PhoneInput>(null);
 
-  
-
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       style={{ flex: 1 }}
     >
       <View style={[styles.Main, { backgroundColor: colors.background }]}>
-        <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
           <View style={styles.logoContainer}>
-            <Image style={styles.logoStyle} resizeMode="contain" source={images.Logo} />
-          </View>
-
-          <View style={styles.SignContainer}>
-            <CustomText stringKey="SignUp" type="large" style={{ textAlign: 'center' }} />
-            <CustomText
-              stringKey="PleaseEnterCredentialsSignUp"
-              type="medium"
-              style={{ textAlign: 'center', marginTop: 15 }}
+            <Image
+              style={styles.logoStyle}
+              resizeMode="contain"
+              source={images.Logo}
             />
           </View>
 
-          <View style={{ paddingTop:20}}>
+          <View style={styles.SignContainer}>
+            <CustomText
+              stringKey="SignUp"
+              style={[Fonts.large, { textAlign: 'center', color: colors.text }]}
+            />
+            <CustomText
+              stringKey="PleaseEnterCredentialsSignUp"
+              style={[
+                Fonts.medium,
+                { textAlign: 'center', marginTop: 15, color: colors.text },
+              ]}
+            />
+          </View>
+
+          <View style={{ paddingTop: 20 }}>
             <View style={styles.row}>
               <View style={styles.halfWidth}>
-                <CustomText stringKey="FirstName" type="heading" style={styles.inputLabel} />
                 <CustomInput
                   placeholder={localizedStrings.FirstName}
                   Value={firstName}
@@ -85,11 +93,11 @@ const SignUpScreen = ({ navigation }) => {
                   returnkeytype="next"
                   onChange={value => setFirstName(value)}
                   onsubmitediting={() => LastNameRef.current?.focus()}
+                  title="FirstName"
                 />
               </View>
 
               <View style={styles.halfWidth}>
-                <CustomText stringKey="LastName" type="heading" style={styles.inputLabel} />
                 <CustomInput
                   reference={LastNameRef}
                   placeholder={localizedStrings.LastName}
@@ -99,11 +107,11 @@ const SignUpScreen = ({ navigation }) => {
                   returnkeytype="next"
                   onChange={value => setLastName(value)}
                   onsubmitediting={() => usernameRef.current?.focus()}
+                  title="LastName"
                 />
               </View>
             </View>
 
-            <CustomText stringKey="Username" type="heading" style={styles.inputLabel} />
             <CustomInput
               reference={usernameRef}
               placeholder={localizedStrings.EnterUsername}
@@ -113,9 +121,9 @@ const SignUpScreen = ({ navigation }) => {
               returnkeytype="next"
               onChange={value => setUsername(value)}
               onsubmitediting={() => emailRef.current?.focus()}
+              title="Username"
             />
 
-            <CustomText stringKey="Email" type="heading" style={styles.inputLabel} />
             <CustomInput
               reference={emailRef}
               placeholder={localizedStrings.EnterEmailAddress}
@@ -125,10 +133,15 @@ const SignUpScreen = ({ navigation }) => {
               returnkeytype="next"
               onChange={value => setEmail(value)}
               onsubmitediting={() => phoneRef.current?.focus()}
+              title="Email"
             />
 
-            <CustomText stringKey='PhoneNumber' type="heading" style={styles.inputLabel} />
-           {/* <PhoneInput
+            {/* <CustomText
+              stringKey="PhoneNumber"
+              type="heading"
+              style={styles.inputLabel}
+            /> */}
+            {/* <PhoneInput
                 
                     ref={phoneInput}
                     containerStyle={[styles.phoneContainer,{borderColor: colors.text,}]}
@@ -148,31 +161,33 @@ const SignUpScreen = ({ navigation }) => {
                       keyboardType: 'numeric',
                     }}
                   /> */}
-                   <View style={styles.container}>
-           <PhoneInput
-  ref={phoneRef}
-  initialCountry="uk"
-  textStyle={{ fontSize: 16, color: colors.text, fontFamily: 'Nunito-Regular' }}
-  value={phone}
-  onChangePhoneNumber={number => setPhone(number)}
-  style={{
-    marginHorizontal: 10,
-    marginTop: 4,
-    padding: 12,
-    borderBottomWidth: 1,
-    borderColor: colors.text,
-    borderRadius: 8,
+            {/* <View style={[styles.container, { marginBottom: 25 }]}>
+              <PhoneInput
+                ref={phoneRef}
+                initialCountry="uk"
+                textStyle={{
+                  fontSize: 16,
+                  color: colors.text,
+                  fontFamily: 'Nunito-Regular',
+                }}
+                value={phone}
+                onChangePhoneNumber={number => setPhone(number)}
+                style={{
+                  marginHorizontal: 10,
+                  marginTop: 4,
+                  padding: 12,
+                  borderBottomWidth: 1,
+                  borderColor: colors.text,
+                  borderRadius: 8,
+                }}
+                textProps={{
+                  returnKeyType: 'next',
+                  onSubmitEditing: () => passRef.current?.focus(),
+                  keyboardType: 'phone-pad',
+                }}
+              />
+            </View> */}
 
-  }}
-  textProps={{
-    returnKeyType: 'next',
-    onSubmitEditing: () => passRef.current?.focus(),
-    keyboardType: 'phone-pad',
-  }}
-/>
-        </View>
-
-            <CustomText stringKey="Password" type="heading" style={styles.inputLabel} />
             <PasswordInput
               value={pass}
               placeholder={localizedStrings.EnterPassword}
@@ -180,9 +195,9 @@ const SignUpScreen = ({ navigation }) => {
               reference={passRef}
               returnKeyType="next"
               onSubmitEditing={() => passwordRef.current?.focus()}
+              title="Password"
             />
 
-            <CustomText stringKey="ConfirmPassword" type="heading" style={styles.inputLabel} />
             <PasswordInput
               value={password}
               placeholder={localizedStrings.EnterPassword}
@@ -190,39 +205,70 @@ const SignUpScreen = ({ navigation }) => {
               reference={passwordRef}
               returnKeyType="done"
               onSubmitEditing={() => {}}
+              title="ConfirmPassword"
             />
           </View>
 
           <View style={styles.buttonContainer}>
-            <CustomButton onPress={() => navigation.goBack()} title={localizedStrings.SignUp} type="primary" />
+            <CustomButton
+              onPress={() => {}}
+              title={localizedStrings.SignUp}
+              type="primary"
+            />
           </View>
 
           <View style={styles.DontHave}>
-            <CustomText type="heading" stringKey="AlreadyHaveAccount" />
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => navigation.goBack()}>
+            <CustomText
+              style={[Fonts.heading, { color: colors.text }]}
+              stringKey="AlreadyHaveAccount"
+            />
+            <TouchableOpacity
+              activeOpacity={0.7}
+              hitSlop={styles.HitSlop}
+              onPress={() => navigation.goBack()}
+            >
               <CustomText
-                type="custom"
                 stringKey="SignIn"
-                style={{ color: colors.accent, fontSize: 18, fontFamily: 'Nunito-Bold' }}
+                style={StyleSheet.flatten([
+                  Fonts.F18,
+                  {
+                    color: colors.accent,
+                  },
+                ])}
               />
             </TouchableOpacity>
           </View>
 
           <View style={styles.termsContainer}>
-            <CustomText type="heading" stringKey="AgreeOur" />
+            <CustomText
+              style={[Fonts.heading, { color: colors.text }]}
+              stringKey="AgreeOur"
+            />
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
               <CustomText
-                type="custom"
                 stringKey="TermsOfService"
-                style={[styles.terms,{color: colors.accent,}]}
+                style={[
+                  Fonts.F18,
+                  ,
+                  {
+                    color: colors.accent,
+                    marginTop: 5,
+                  },
+                ]}
               />
             </TouchableOpacity>
             <Text style={[styles.And, { color: colors.text }]}> & </Text>
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
               <CustomText
-                type="custom"
                 stringKey="PrivacyPolicy"
-                style={[styles.terms,{color: colors.accent,}]}
+                style={[
+                  Fonts.F18,
+                  ,
+                  {
+                    color: colors.accent,
+                    marginTop: 5,
+                  },
+                ]}
               />
             </TouchableOpacity>
           </View>
@@ -244,7 +290,7 @@ const styles = StyleSheet.create({
     width: 160,
   },
   logoContainer: {
-    marginTop:77,
+    marginTop: 77,
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
@@ -281,19 +327,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     marginVertical: 30,
-
   },
-  terms:{  fontSize: 16, fontFamily: 'Nunito-Bold' },
+  terms: { fontSize: 16, fontFamily: 'Nunito-Bold' },
   HitSlop: {
     top: 10,
     bottom: 10,
     left: 10,
     right: 10,
   },
-  phoneContainer:{
+  phoneContainer: {
     // backgroundColor:'red',
   },
-  phoneNumber:{
+  phoneNumber: {
     // backgroundColor:'orange',
-  }
+  },
 });
