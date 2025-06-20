@@ -81,7 +81,7 @@ const SigninScreen = ({ navigation }) => {
             >
               <CustomText
                 stringKey="ForgotPassword"
-                style={[Fonts.small, { marginTop: -12, color: colors.text }]}
+                style={[Fonts.small, { marginTop: 0, color: colors.text }]}
               />
             </TouchableOpacity>
           </View>
@@ -89,7 +89,6 @@ const SigninScreen = ({ navigation }) => {
           <View style={styles.buttonContainer}>
             <CustomButton
               onPress={() => {
-                navigation.navigate(STRINGS.SignUpScreen);
               }}
               title={localizedStrings.SignIn}
               type="primary"
@@ -119,6 +118,39 @@ const SigninScreen = ({ navigation }) => {
               />
             </TouchableOpacity>
           </View>
+          <View style={styles.termsContainer}>
+            <CustomText
+              style={[Fonts.heading, { color: colors.text }]}
+              stringKey="AgreeOur"
+            />
+            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
+              <CustomText
+                stringKey="TermsOfService"
+                style={[
+                  Fonts.heading,
+                  ,
+                  {
+                    color: colors.accent,
+                    marginTop: 5,
+                  },
+                ]}
+              />
+            </TouchableOpacity>
+            <Text style={[styles.And, { color: colors.text }]}> & </Text>
+            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
+              <CustomText
+                stringKey="PrivacyPolicy"
+                style={[
+                  Fonts.heading,
+                  ,
+                  {
+                    color: colors.accent,
+                    marginTop: 5,
+                  },
+                ]}
+              />
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -143,15 +175,18 @@ const styles = StyleSheet.create({
   },
   SignContainer: {
     flex: 0.1,
+    marginTop:10,
   },
   InputContainers: {
     flex: 0.1,
+
   },
   PasswordContainer: {
     marginTop: 25,
   },
   ForgotContainer: {
-    marginVertical: 15,
+    marginTop: -10,
+    // backgroundColor:'red',
     alignSelf: 'flex-end',
   },
   HitSlop: {

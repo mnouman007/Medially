@@ -4,8 +4,11 @@ export const Fonts: { [key: string]: TextStyle } = {
   large: { fontSize: 32, fontFamily: 'Nunito-Bold' },
   heading: { fontSize: 16, fontFamily: 'Nunito-Bold' },
   medium: { fontSize: 16, fontFamily: 'Nunito-Regular' },
-  small: { fontSize: 14, fontWeight: '400' },
+  small: { fontSize: 14, fontFamily: 'Nunito-Regular' },
   F18: { fontSize: 18, fontFamily: 'Nunito-Bold' },
+  F207: { fontSize: 20, fontFamily: 'Nunito-Bold' },
+  F367: { fontSize: 36, fontFamily: 'Nunito-Bold' },
+  F247: { fontSize: 24, fontFamily: 'Nunito-Bold' },
   F24: {
     fontSize: 24,
     fontFamily: 'Roboto-Bold',

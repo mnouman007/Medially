@@ -29,15 +29,15 @@ const CustomButton: React.FC<CustomButton> = ({
           activeOpacity={0.7}
           disabled={disable}
           style={[
-            styles.Button,
+            styles.PrimaryButton,
             Buttonstyle,
-            { backgroundColor: colors.accent },
+            { borderColor: colors.accent },
           ]}
           onPress={() => {
             onPress();
           }}
         >
-          <Text style={[styles.Text, TextStyle, { color: colors.text }]}>
+          <Text style={[styles.Text, TextStyle, { color: colors.accent }]}>
             {title}{' '}
           </Text>
         </TouchableOpacity>
@@ -75,6 +75,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginVertical: 10,
   },
+ 
   rightIcon: {
     height: 12,
     width: 8,
@@ -84,15 +85,14 @@ const styles = StyleSheet.create({
     fontFamily: 'Nunito-Bold',
   },
   PrimaryButton: {
-    backgroundColor: 'white',
-    height: 56,
+    padding: 10,
+    height: 54,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 12,
-    flexDirection: 'row',
-    paddingHorizontal: 30,
-    marginVertical: 5,
+    borderRadius: 20,
+    marginVertical: 10,
+    borderWidth:1,
   },
   mainText: {
     color: 'black',

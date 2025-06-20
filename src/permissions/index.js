@@ -1,4 +1,4 @@
-import {launchImageLibrary, launchCamera, launchVideo} from 'react-native-image-picker';
+// import {launchImageLibrary, launchCamera, launchVideo} from 'react-native-image-picker';
 import {
   request,
   check,

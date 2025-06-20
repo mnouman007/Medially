@@ -4,11 +4,13 @@ import {useNavigation} from '@react-navigation/native';
 import { useTheme } from '@src/theme/ThemeContext';
 
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Fonts } from '@src/theme/GlobalStyle';
 interface HeaderProps {
   leftTitle?: string;
   progress?:string;
   IconColor?:string;
   leftStyle?:TextStyle;
+  progressBar?:boolean;
 
 }
 
@@ -17,8 +19,9 @@ const Header: React.FC<HeaderProps> = ({
   progress,
   leftStyle,
   IconColor,
+  progressBar,
 }) => {
-  const {colors} = useTheme;
+  const {colors} = useTheme();
   const navigation = useNavigation();
   return (
     <View
@@ -34,13 +37,18 @@ const Header: React.FC<HeaderProps> = ({
         onPress={() => {
           navigation.goBack();
         }}>
-      <Ionicons name="arrow-back-sharp" size={24} color={IconColor} />
+      <Ionicons name="arrow-back-sharp" size={24} color={colors.text} />
       </TouchableOpacity>
+      {
+        progressBar === true &&(
       <View style={styles.container}>
-      <View style={[styles.progress, { width: `${progress}%` }]} />
+      <View style={[styles.progress, { width: `${progress}%`, backgroundColor:colors.accent }]} />
       </View>
+        )
+      }
+     
 
-        <Text style={[styles.leftTitle, leftStyle]}>
+        <Text style={[Fonts.heading, leftStyle,{color:colors.text}]}>
           {leftTitle}
         </Text>
     </View>
@@ -53,14 +61,14 @@ const styles = StyleSheet.create({
     container: {
     height: 10,
     width: 192,
-    backgroundColor: '#ddd',
+    backgroundColor: 'rgba(255, 255, 255, 0.17)',
     borderRadius: 5,
     overflow: 'hidden',
   },
   progress: {
     height: '100%',
-    backgroundColor: '#0D8EFF', 
+    // backgroundColor: '#0D8EFF', 
     borderRadius: 5,
   },
-  leftTitle:{ fontSize: 16, fontFamily:'Nunito-Bold', textAlign:'center'   },
+
 });
