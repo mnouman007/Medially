@@ -26,4 +26,20 @@ export default  {
   Animal: require('../images/animal-footprint-svgrepo-com.png'),
   Location: require('../images/Location.png'),
   Notification: require('../images/Notification.png'),
+  AllSet: require('../images/Allset.png'),
+  
+
+  //flags
+
+  Portuguese: require('../images/Portuguese.png'),
+  French: require('../images/French.png'),
+  Chinese: require('../images/Chinese.png'),
+  Italian: require('../images/Italian.png'),
+  German: require('../images/German.png'),
+  Spanish: require('../images/Spanish.png'),
+  Russia: require('../images/Russia.png'),
+  Japanese: require('../images/Japanese.png'),
+  Turkish: require('../images/Turkish.png'),
+  English: require('../images/Uk.jpg'),
+  
 }

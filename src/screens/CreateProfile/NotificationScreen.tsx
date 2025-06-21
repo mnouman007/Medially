@@ -6,7 +6,7 @@ import CustomText from '@src/components/CustomText';
 import { Fonts } from '@src/theme/GlobalStyle';
 import images from '@src/assets/images';
 import CustomButton from '@src/components/CustomButton';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
+
 
 
 const NotificationScreen = ({navigation}) => {
@@ -14,9 +14,9 @@ const NotificationScreen = ({navigation}) => {
 
     const AllowNotifications= async()=>{
         try {
-            // let fcmToken = await getFCMToken();
+   
 
-       navigation.navigate()
+       navigation.navigate(STRINGS.AllSetScreen)
         } catch (error) {
             
         }
@@ -36,8 +36,8 @@ const NotificationScreen = ({navigation}) => {
     
 </View>
  <View style={styles.ButtonContainer}>
-        <CustomButton title={localizedStrings.Allow} onPress={()=>{AllowNotifications()}}/>
-        <CustomButton title={localizedStrings.NotRightNow} onPress={()=>{}} type='primary' />
+        <CustomButton title='Allow' onPress={()=>{AllowNotifications()}}/>
+        <CustomButton title='NotRightNow' onPress={()=>{navigation.navigate(STRINGS.AllSetScreen)}} type='primary' />
     </View>
 
     </View>

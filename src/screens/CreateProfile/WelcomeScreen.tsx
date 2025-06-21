@@ -10,7 +10,7 @@ import localizedStrings, { STRINGS } from '@src/constants/Strings';
 const WelcomeScreen = ({navigation}) => {
     const {colors} = useTheme();
     const handleNavigation = async ()=>{
-        navigation.navigate(STRINGS.ThemeScreen)
+        navigation.navigate(STRINGS.LanguageScreen)
     }
   return (
     <View style={[styles.Main,{backgroundColor:colors.background}]}>
@@ -24,7 +24,7 @@ const WelcomeScreen = ({navigation}) => {
             <CustomText style={[Fonts.F207,{color:colors.text, opacity:0.6, }]} stringKey='WithoutProof'/>
         </View>
         <View style={styles.ButtonContainer}>
-            <CustomButton title={localizedStrings.GetStarted}onPress={()=>{(handleNavigation())}}/>
+            <CustomButton title='GetStarted' onPress={()=>{(handleNavigation())}}/>
         </View>
 
 

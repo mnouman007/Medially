@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '@src/theme/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 interface PasswordInputProps extends TextInputProps {
   value?: string;
@@ -33,16 +34,17 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 }) => {
   const { colors } = useTheme();
   const [secure, setSecure] = useState(true);
+  const {t} = useTranslation();
 
   return (
     <>
-      <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+      <Text style={[styles.heading, { color: colors.text }]}>{t(title)}</Text>
       <View
         style={[styles.container, containerStyle, { borderColor: colors.text }]}
       >
         <TextInput
           style={[styles.input, inputStyle, { color: colors.text }]}
-          placeholder={placeholder}
+          placeholder={t(placeholder)}
           placeholderTextColor={'#8C8979'}
           secureTextEntry={secure}
           value={value}

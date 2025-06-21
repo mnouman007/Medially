@@ -17,7 +17,7 @@ const VerifiedScreen = ({navigation}) => {
     <CustomText style={[Fonts.large, styles.VerifiedText, {color:colors.text}]} stringKey='YourEmailVerifiedSuccessfully'/>
 </View>
 <View>
-    <CustomButton onPress={()=>{navigation.navigate(STRINGS.WelcomeScreen)}} title={localizedStrings.GetStarted}/>
+    <CustomButton onPress={()=>{navigation.navigate(STRINGS.WelcomeScreen)}} title='GetStarted' />
 </View>
     </View>
   )

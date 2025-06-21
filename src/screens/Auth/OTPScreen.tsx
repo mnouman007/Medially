@@ -8,9 +8,11 @@ import { Fonts } from '@src/theme/GlobalStyle';
 import localizedStrings, { STRINGS } from '@src/constants/Strings';
 import OTPInput from '@src/components/OTPInput';
 import CustomButton from '@src/components/CustomButton';
+import { useTranslation } from 'react-i18next';
 
 const OTPScreen = ({ navigation, route }) => {
   const { colors } = useTheme();
+  const {t} = useTranslation();
   const otpRef = useRef(null);
   const email = route?.params?.email || 'example@gmail.com';
 
@@ -31,7 +33,7 @@ const OTPScreen = ({ navigation, route }) => {
 
         <View style={styles.messageWrapper}>
           <Text style={[Fonts.medium, { color: colors.text, textAlign: 'center', lineHeight:25 }]}>
-            {localizedStrings.VerificationCodeSended}
+            {t("VerificationCodeSended")}
             <Text style={{ color: colors.accent }}> ({email}).</Text>
           </Text>
              <CustomText style={[Fonts.medium, {color:colors.text, textAlign:'center'}]} stringKey='PleaseVerifyYourEmailGetStarted'/>
@@ -53,7 +55,7 @@ const OTPScreen = ({ navigation, route }) => {
       </View>
       <View >
         <CustomText style={[Fonts.medium,styles.AskingAboutEmail, {color:colors.text}]} stringKey='DidntReceiveAnEmail'/>
-        <CustomButton onPress={()=>{}} title={localizedStrings.ResendEmail}/>
+        <CustomButton onPress={()=>{}} title='ResendEmail'/>
       </View>
 
     </View>

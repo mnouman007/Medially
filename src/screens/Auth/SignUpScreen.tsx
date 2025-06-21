@@ -13,7 +13,7 @@ import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
 import images from '@src/assets/images';
 import CustomInput from '@src/components/CustomInput';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
+import  { STRINGS } from '@src/constants/Strings';
 import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import PhoneInput from 'react-native-phone-input';
@@ -97,7 +97,7 @@ const SignUpScreen = ({ navigation }) => {
             <View style={styles.row}>
               <View style={styles.halfWidth}>
                 <CustomInput
-                  placeholder={localizedStrings.FirstName}
+                  placeholder='FirstName'
                   Value={firstName}
                   type="email"
                   keyboardtype="default"
@@ -111,7 +111,7 @@ const SignUpScreen = ({ navigation }) => {
               <View style={styles.halfWidth}>
                 <CustomInput
                   reference={LastNameRef}
-                  placeholder={localizedStrings.LastName}
+                  placeholder='LastName'
                   Value={lastName}
                   type="email"
                   keyboardtype="default"
@@ -125,7 +125,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <CustomInput
               reference={usernameRef}
-              placeholder={localizedStrings.EnterUsername}
+              placeholder='EnterUsername'
               Value={username}
               type="email"
               keyboardtype="default"
@@ -137,7 +137,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <CustomInput
               reference={emailRef}
-              placeholder={localizedStrings.EnterEmailAddress}
+              placeholder='EnterEmailAddress'
               Value={email}
               type="email"
               keyboardtype="email-address"
@@ -186,7 +186,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <PasswordInput
               value={pass}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder='EnterPassword'
               onChangeText={value => setPass(value)}
               reference={passRef}
               returnKeyType="next"
@@ -196,7 +196,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <PasswordInput
               value={password}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder='EnterPassword'
               onChangeText={value => setPassword(value)}
               reference={passwordRef}
               returnKeyType="done"
@@ -208,7 +208,7 @@ const SignUpScreen = ({ navigation }) => {
           <View style={styles.buttonContainer}>
             <CustomButton
               onPress={() => {navigation.navigate(STRINGS.OTPScreen,{email:email});}}
-              title={localizedStrings.SignUp}
+              title='SignUp'
               type="primary"
             />
           </View>

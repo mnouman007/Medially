@@ -7,23 +7,13 @@ import { Fonts } from '@src/theme/GlobalStyle'
 import images from '@src/assets/images'
 import localizedStrings, { STRINGS } from '@src/constants/Strings'
 import CustomButton from '@src/components/CustomButton'
+import { useTranslation } from 'react-i18next'
 
-const interestData = [
-  { id: 'photography', label:localizedStrings.Photography, icon: images.Photography },
-  { id: 'travel', label: localizedStrings.Travel, icon: images.Photography },
-  { id: 'music', label: localizedStrings.Music, icon: images.travel },
-  { id: 'business', label: localizedStrings.Business, icon: images.Business },
-  { id: 'movies', label: localizedStrings.Movies, icon:images.Movies },
-  { id: 'reading', label: localizedStrings.Reading, icon: images.Reading },
-  { id: 'gym', label: localizedStrings.Gym, icon: images.Gym },
-  { id: 'finance', label:localizedStrings.Finance, icon: images.Finance },
-  { id: 'art', label: localizedStrings.Art, icon: images.Art },
-  { id: 'animal', label: localizedStrings.Animal, icon:images.Animal },
-  { id: 'fashion', label: localizedStrings.Fashion, icon: images.Fashion },
-];
+
 
 const HobbiesScreen = ({navigation}) => {
     const {colors} = useTheme();
+    const {t} = useTranslation();
      const [selectedTags, setSelectedTags] = useState([]);
 
   const toggleTag = (id:string) => {
@@ -31,6 +21,19 @@ const HobbiesScreen = ({navigation}) => {
       prev.includes(id) ? prev.filter((tag) => tag !== id) : [...prev, id]
     );
   };
+  const interestData = [
+  { id: 'photography', label: t('Photography'), icon: images.Photography },
+  { id: 'travel', label: t('Travel'), icon: images.travel },
+  { id: 'music', label: t('Music'), icon: images.Music },
+  { id: 'business', label: t('Business'), icon: images.Business },
+  { id: 'movies', label: t('Movies'), icon: images.Movies },
+  { id: 'reading', label: t('Reading'), icon: images.Reading },
+  { id: 'gym', label: t('Gym'), icon: images.Gym },
+  { id: 'finance', label: t('Finance'), icon: images.Finance },
+  { id: 'art', label: t('Art'), icon: images.Art },
+  { id: 'animal', label: t('Animal'), icon: images.Animal },
+  { id: 'fashion', label: t('Fashion'), icon: images.Fashion },
+];
 
  const handleNavigation = async () => {
   if (selectedTags.length === 0) {
@@ -67,8 +70,8 @@ const HobbiesScreen = ({navigation}) => {
       })}
     </View>
      <View style={styles.ButtonContainer}>
-        <CustomButton title={localizedStrings.Next} onPress={()=>{handleNavigation()}}/>
-        <CustomButton title={localizedStrings.skip} onPress={()=>{navigation.navigate(STRINGS.LocationScreen)}} type='primary' />
+        <CustomButton title='Next' onPress={()=>{handleNavigation()}}/>
+        <CustomButton title='skip' onPress={()=>{navigation.navigate(STRINGS.LocationScreen)}} type='primary' />
     </View>
     </View>
   )

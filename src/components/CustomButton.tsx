@@ -1,6 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import { useTheme } from '@src/theme/ThemeContext';
+import { useTranslation } from 'react-i18next';
 interface CustomButton {
   onPress?: () => void;
   title?: string;
@@ -22,6 +23,7 @@ const CustomButton: React.FC<CustomButton> = ({
   disable,
 }) => {
   const { colors } = useTheme();
+  const {t} = useTranslation();
   return (
     <View>
       {type === 'primary' ? (
@@ -38,7 +40,7 @@ const CustomButton: React.FC<CustomButton> = ({
           }}
         >
           <Text style={[styles.Text, TextStyle, { color: colors.accent }]}>
-            {title}{' '}
+            {t(title)}{' '}
           </Text>
         </TouchableOpacity>
       ) : (
@@ -55,7 +57,7 @@ const CustomButton: React.FC<CustomButton> = ({
           }}
         >
           <Text style={[styles.Text, TextStyle, { color: colors.text }]}>
-            {title}{' '}
+            {t(title)}{' '}
           </Text>
         </TouchableOpacity>
       )}

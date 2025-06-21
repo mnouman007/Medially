@@ -6,7 +6,7 @@ import CustomText from '@src/components/CustomText'
 import { Fonts } from '@src/theme/GlobalStyle'
 import images from '@src/assets/images'
 import CustomButton from '@src/components/CustomButton'
-import localizedStrings, { STRINGS } from '@src/constants/Strings'
+import { STRINGS } from '@src/constants/Strings'
 
 const ThemeScreen = ({navigation}) => {
     const {colors , theme, setTheme} = useTheme();
@@ -34,7 +34,7 @@ const ThemeScreen = ({navigation}) => {
         </TouchableOpacity>
     </View>
     <View style={styles.Next}>
-        <CustomButton onPress={()=>{handleNavigation()}} title={localizedStrings.Next}/>
+        <CustomButton onPress={()=>{handleNavigation()}} title='Next' />
     </View>
     </View>
   )

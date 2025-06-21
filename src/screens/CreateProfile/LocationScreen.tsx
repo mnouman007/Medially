@@ -50,8 +50,8 @@ const LocationScreen = ({navigation}) => {
     
 </View>
  <View style={styles.ButtonContainer}>
-        <CustomButton title={localizedStrings.Enable} onPress={()=>{handleLocationPermission()}}/>
-        <CustomButton title={localizedStrings.NotRightNow} onPress={()=>{navigation.navigate(STRINGS.NotificationScreen)}} type='primary' />
+        <CustomButton title='Enable' onPress={()=>{handleLocationPermission()}}/>
+        <CustomButton title='NotRightNow' onPress={()=>{navigation.navigate(STRINGS.NotificationScreen)}} type='primary' />
     </View>
 
     </View>

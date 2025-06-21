@@ -13,13 +13,15 @@ import images from '@src/assets/images';
 import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
 import CustomInput from '@src/components/CustomInput';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
+import { STRINGS } from '@src/constants/Strings';
 import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import { Fonts } from '@src/theme/GlobalStyle';
+import { useTranslation } from 'react-i18next';
 
 const SigninScreen = ({ navigation }) => {
   const { colors } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const passwordRef = useRef(null);
@@ -53,25 +55,25 @@ const SigninScreen = ({ navigation }) => {
           <View style={styles.InputContainers}>
             <View>
               <CustomInput
-                placeholder={localizedStrings.EnterEmailAddress}
+                placeholder={t('EnterEmailAddress')}
                 Value={email}
                 type="email"
                 keyboardtype="email-address"
                 returnkeytype="next"
                 onChange={value => setEmail(value)}
                 onsubmitediting={() => passwordRef.current?.focus()}
-                title="Email"
+                title={t("Email")}
               />
             </View>
 
             <PasswordInput
               value={password}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder={t('EnterPassword')}
               onChangeText={value => setPassword(value)}
               reference={passwordRef}
               returnKeyType="done"
               onSubmitEditing={() => {}}
-              title="Password"
+              title={t("Password")}
             />
 
             <TouchableOpacity
@@ -90,7 +92,7 @@ const SigninScreen = ({ navigation }) => {
             <CustomButton
               onPress={() => {
               }}
-              title={localizedStrings.SignIn}
+              title='SignIn'
               type="primary"
             />
           </View>

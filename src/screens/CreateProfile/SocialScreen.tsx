@@ -26,7 +26,7 @@ const SocialScreen = ({navigation}) => {
 
 const handleNavigation = async()=>{
      if (selected !== '' ){
-        navigation.navigate(STRINGS.HobbiesScreen)
+        navigation.navigate(STRINGS.LocationScreen)
      }
      else {
         Alert.alert("Error",'Please Connect an Account' )
@@ -61,8 +61,8 @@ const handleNavigation = async()=>{
       ))}
     </View>
     <View style={styles.ButtonContainer}>
-        <CustomButton title={localizedStrings.Next} onPress={()=>{handleNavigation()}}/>
-        <CustomButton title={localizedStrings.skip} onPress={()=>{navigation.navigate(STRINGS.HobbiesScreen)}} type='primary' />
+        <CustomButton title='Next' onPress={()=>{handleNavigation()}}/>
+        <CustomButton title='skip' onPress={()=>{navigation.navigate(STRINGS.LocationScreen)}} type='primary' />
     </View>
 
     </View>

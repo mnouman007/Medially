@@ -9,6 +9,8 @@ export const Fonts: { [key: string]: TextStyle } = {
   F207: { fontSize: 20, fontFamily: 'Nunito-Bold' },
   F367: { fontSize: 36, fontFamily: 'Nunito-Bold' },
   F247: { fontSize: 24, fontFamily: 'Nunito-Bold' },
+  F147: { fontSize: 14, fontFamily: 'Nunito-Bold' },
+  F165: { fontSize: 16, fontFamily: 'Nunito-Medium' },
   F24: {
     fontSize: 24,
     fontFamily: 'Roboto-Bold',
