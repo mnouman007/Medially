@@ -6,22 +6,15 @@ import CustomText from '@src/components/CustomText';
 import { Fonts } from '@src/theme/GlobalStyle';
 import images from '@src/assets/images';
 import CustomButton from '@src/components/CustomButton';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
+import { STRINGS } from '@src/constants/Strings';
 
 
 const AllSetScreen = ({navigation}) => {
     const {colors} = useTheme();
 
-    const AllowNotifications= async()=>{
-        try {
-            // let fcmToken = await getFCMToken();
-
-       navigation.navigate()
-        } catch (error) {
-            
-        }
-
-    }
+  const handlNavigation = async()=>{
+    navigation.navigate();
+  }
 
   return (
     <View style={[styles.Main,{backgroundColor:colors.background}]}>
@@ -36,7 +29,7 @@ const AllSetScreen = ({navigation}) => {
     
 </View>
  <View style={styles.ButtonContainer}>
-        <CustomButton Buttonstyle={{marginTop:0,}} title='GetStarted' onPress={()=>{AllowNotifications()}}/>
+        <CustomButton Buttonstyle={{marginTop:0,}} title='GetStarted' onPress={()=>{handlNavigation()}}/>
     </View>
 
     </View>

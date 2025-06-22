@@ -18,6 +18,7 @@ import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import { Fonts } from '@src/theme/GlobalStyle';
 import { useTranslation } from 'react-i18next';
+import { useSnackbar } from '@src/components/SnackbarProvider';
 
 const SigninScreen = ({ navigation }) => {
   const { colors } = useTheme();
@@ -25,6 +26,18 @@ const SigninScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const passwordRef = useRef(null);
+  const {show}= useSnackbar();
+  const handleSignIn=()=>{
+    if (!email){
+      show("Email Is Required")
+    }
+    else if (!password){
+      show("Password Is Required")
+    }
+    else {
+      show("Sign In Done")
+    }
+  }
 
   return (
     <KeyboardAvoidingView
@@ -62,7 +75,7 @@ const SigninScreen = ({ navigation }) => {
                 returnkeytype="next"
                 onChange={value => setEmail(value)}
                 onsubmitediting={() => passwordRef.current?.focus()}
-                title={t("Email")}
+                title="Email"
               />
             </View>
 
@@ -73,7 +86,7 @@ const SigninScreen = ({ navigation }) => {
               reference={passwordRef}
               returnKeyType="done"
               onSubmitEditing={() => {}}
-              title={t("Password")}
+              title="Password"
             />
 
             <TouchableOpacity
@@ -91,6 +104,7 @@ const SigninScreen = ({ navigation }) => {
           <View style={styles.buttonContainer}>
             <CustomButton
               onPress={() => {
+                handleSignIn();
               }}
               title='SignIn'
               type="primary"
@@ -99,7 +113,7 @@ const SigninScreen = ({ navigation }) => {
 
           <View style={styles.DontHave}>
             <CustomText
-              style={[Fonts.heading, { color: colors.text }]}
+              style={[Fonts.heading, { color: colors.text, marginRight:5, }]}
               stringKey="DontHaveAccount"
             />
             <TouchableOpacity
@@ -138,13 +152,13 @@ const SigninScreen = ({ navigation }) => {
                 ]}
               />
             </TouchableOpacity>
-            <Text style={[styles.And, { color: colors.text }]}> & </Text>
+            <Text style={[styles.And, { color: colors.text }]}> {t("And")} </Text>
             <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
               <CustomText
                 stringKey="PrivacyPolicy"
                 style={[
                   Fonts.heading,
-                  ,
+
                   {
                     color: colors.accent,
                     marginTop: 5,

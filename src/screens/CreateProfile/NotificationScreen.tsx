@@ -6,6 +6,8 @@ import CustomText from '@src/components/CustomText';
 import { Fonts } from '@src/theme/GlobalStyle';
 import images from '@src/assets/images';
 import CustomButton from '@src/components/CustomButton';
+import { STRINGS } from '@src/constants/Strings';
+import { getFCMToken } from '@src/fcm/Notifications';
 
 
 
@@ -15,8 +17,9 @@ const NotificationScreen = ({navigation}) => {
     const AllowNotifications= async()=>{
         try {
    
-
-       navigation.navigate(STRINGS.AllSetScreen)
+        let FcmToken = getFCMToken();
+        console.log("fcm", FcmToken)
+       navigation.navigate(STRINGS.BadgesScreen)
         } catch (error) {
             
         }

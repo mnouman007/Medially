@@ -18,6 +18,7 @@ import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import PhoneInput from 'react-native-phone-input';
 import { Fonts } from '@src/theme/GlobalStyle';
+import { useSnackbar } from '@src/components/SnackbarProvider';
 const countryPhoneLengths = {
   US: 10, // USA: 10 digits
   IN: 10, // India: 10 digits
@@ -45,7 +46,7 @@ const SignUpScreen = ({ navigation }) => {
   const [countryCode, setCountryCode] = useState('US');
   const maxLength = countryPhoneLengths[countryCode] || 10;
   const [value, setValue] = useState('');
-
+  const{show}= useSnackbar();
   const LastNameRef = useRef(null);
   const emailRef = useRef(null);
   const usernameRef = useRef(null);
@@ -54,12 +55,38 @@ const SignUpScreen = ({ navigation }) => {
   const passwordRef = useRef(null);
   const phoneInput = useRef<PhoneInput>(null);
 
+
  const handlePhoneChange = text => {
     const localNumber = text.replace(/\D/g, '').slice(-10);
     if (localNumber.length <= maxLength) {
       setFormattedValue(text);
     }
   };
+  const handleSignUp=()=>{
+    if (!firstName){
+    show("First Name Is Required")
+    }
+    else if (!lastName){
+      show("Last Name Is Required")
+    }else if (!username){
+      show("UserName Is Required")
+    }
+    else if (!email){
+      show("Email Is Required")
+    }
+    else if (!phone){
+      show("Phone Number Is Required")
+    }
+    else if (!pass){
+      show("Password Is Required")
+    }
+    else if (!password){
+      show("Confirm your Password")
+    }
+    else{
+      navigation.navigate(STRINGS.OTPScreen,{email:email})
+    }
+  }
 
   return (
     <KeyboardAvoidingView
@@ -207,7 +234,7 @@ const SignUpScreen = ({ navigation }) => {
 
           <View style={styles.buttonContainer}>
             <CustomButton
-              onPress={() => {navigation.navigate(STRINGS.OTPScreen,{email:email});}}
+              onPress={() => {handleSignUp()}}
               title='SignUp'
               type="primary"
             />

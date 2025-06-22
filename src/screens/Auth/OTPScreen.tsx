@@ -5,7 +5,7 @@ import { useTheme } from '@src/theme/ThemeContext';
 import images from '@src/assets/images';
 import CustomText from '@src/components/CustomText';
 import { Fonts } from '@src/theme/GlobalStyle';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
+import  { STRINGS } from '@src/constants/Strings';
 import OTPInput from '@src/components/OTPInput';
 import CustomButton from '@src/components/CustomButton';
 import { useTranslation } from 'react-i18next';

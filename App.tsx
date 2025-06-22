@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './src/Language/i18n';
+import messaging from '@react-native-firebase/messaging';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NavigationService from './src/navigation/NavigationService';
-import HomeScreen from './src/screens/HomeScreen';
 import { ThemeProvider } from './src/theme/ThemeContext';
 import SplashScreen from '@src/screens/SplashScreen';
 import SigninScreen from '@src/screens/Auth/SigninScreen';
@@ -21,7 +21,10 @@ import LocationScreen from '@src/screens/CreateProfile/LocationScreen';
 import NotificationScreen from '@src/screens/CreateProfile/NotificationScreen';
 import LanguageScreen from '@src/screens/CreateProfile/LanguageScreen';
 import AllSetScreen from '@src/screens/CreateProfile/AllSetScreen';
-import { LocalizationProvider } from '@src/constants/LocalizationContexts';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import BadgesScreen from '@src/screens/CreateProfile/BadgesScreen';
+import SourceScreen from '@src/screens/CreateProfile/SourceScreen';
+import { SnackbarProvider } from '@src/components/SnackbarProvider';
 
 const Stack = createNativeStackNavigator();
 // let codePushOptions = {
@@ -31,39 +34,39 @@ const Stack = createNativeStackNavigator();
 
 const App = () => {
   // For Tap Moving While App is in Background State
-  // useEffect(() => {
-  //   messaging().onNotificationOpenedApp(remoteMessage => {
-  //     NavigationService.navigate('NotificationsScreen', {});
-  //   });
-  // }, []);
+  useEffect(() => {
+    messaging().onNotificationOpenedApp(remoteMessage => {
+      NavigationService.navigate('NotificationsScreen', {});
+    });
+  }, []);
   // For Tap Moving While App is in Kill State
-  // useEffect(() => {
-  //   messaging()
-  //     .getInitialNotification()
-  //     .then(async remoteMessage => {
-  //       if (!remoteMessage || !remoteMessage?.data) {
-  //         return;
-  //       }
-  //       setTimeout(async () => {
-  //         let lastInitialNotificationId = await AsyncStorage.getItem(
-  //           '@LastNotificationId',
-  //         );
-  //         if (lastInitialNotificationId === remoteMessage.messageId) {
-  //           console.log('Duplicate notification tap detected, ignoring...');
-  //           return;
-  //         }
-  //         // Store the new notification ID
-  //         await AsyncStorage.setItem(
-  //           '@LastNotificationId',
-  //           remoteMessage.messageId,
-  //         );
-  //         NavigationService.navigate('NotificationsScreen', { });
-  //       }, 500);
-  //     });
-  // }, []);
+  useEffect(() => {
+    messaging()
+      .getInitialNotification()
+      .then(async remoteMessage => {
+        if (!remoteMessage || !remoteMessage?.data) {
+          return;
+        }
+        setTimeout(async () => {
+          let lastInitialNotificationId = await AsyncStorage.getItem(
+            '@LastNotificationId',
+          );
+          if (lastInitialNotificationId === remoteMessage.messageId) {
+            console.log('Duplicate notification tap detected, ignoring...');
+            return;
+          }
+          // Store the new notification ID
+          await AsyncStorage.setItem(
+            '@LastNotificationId',
+            remoteMessage.messageId,
+          );
+          NavigationService.navigate('NotificationsScreen', { });
+        }, 500);
+      });
+  }, []);
 
   return (
-    <LocalizationProvider>
+   <SnackbarProvider>
       <ThemeProvider>
         <GestureHandlerRootView style={{ flex: 1 }}>
           <StatusBar
@@ -76,10 +79,10 @@ const App = () => {
           >
             <Stack.Navigator screenOptions={{ headerShown: false }}>
 
+
               <Stack.Screen name={STRINGS.SplashScreen}component={SplashScreen}/>
               <Stack.Screen name={STRINGS.SigninScreen} component={SigninScreen}/>
               <Stack.Screen name={STRINGS.SignUpScreen} component={SignUpScreen} />
-              <Stack.Screen name={STRINGS.HomeScreen} component={HomeScreen} />
               <Stack.Screen name={STRINGS.OTPScreen} component={OTPScreen} />
               <Stack.Screen name={STRINGS.ThemeScreen} component={ThemeScreen} />
               <Stack.Screen name={STRINGS.SocialScreen} component={SocialScreen} />
@@ -90,14 +93,16 @@ const App = () => {
               <Stack.Screen name={STRINGS.AllSetScreen} component={AllSetScreen} />
               <Stack.Screen name={STRINGS.WelcomeScreen} component={WelcomeScreen} />
               <Stack.Screen name={STRINGS.LanguageScreen} component={LanguageScreen} />
-
+              <Stack.Screen name={STRINGS.SourceScreen}component={SourceScreen}/>
+              <Stack.Screen name={STRINGS.BadgesScreen}component={BadgesScreen}/>
 
 
             </Stack.Navigator>
           </NavigationContainer>
         </GestureHandlerRootView>
       </ThemeProvider>
-    </LocalizationProvider>
+      </SnackbarProvider>
+
   );
 };
 

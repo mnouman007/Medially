@@ -10,6 +10,7 @@ import {
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useTheme } from '@src/theme/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import { Fonts } from '@src/theme/GlobalStyle';
 
 interface PasswordInputProps extends TextInputProps {
   value?: string;
@@ -38,22 +39,23 @@ const PasswordInput: React.FC<PasswordInputProps> = ({
 
   return (
     <>
-      <Text style={[styles.heading, { color: colors.text }]}>{t(title)}</Text>
+      <Text style={[Fonts.heading, styles.heading, { color: colors.text }]}>{t(title)}</Text>
       <View
         style={[styles.container, containerStyle, { borderColor: colors.text }]}
       >
-        <TextInput
-          style={[styles.input, inputStyle, { color: colors.text }]}
-          placeholder={t(placeholder)}
-          placeholderTextColor={'#8C8979'}
-          secureTextEntry={secure}
-          value={value}
-          onChangeText={onChangeText}
-          ref={reference}
-          returnKeyType={returnKeyType}
-          onSubmitEditing={onSubmitEditing}
-          autoCapitalize="words"
-        />
+       <TextInput
+  key={secure ? 'secure' : 'visible'}
+  style={[styles.input, inputStyle, { color: colors.text }]}
+  placeholder={t(placeholder)}
+  placeholderTextColor={'#8C8979'}
+  secureTextEntry={secure}
+  value={value}
+  onChangeText={onChangeText}
+  ref={reference}
+  returnKeyType={returnKeyType}
+  onSubmitEditing={onSubmitEditing}
+  autoCapitalize="words"
+/>
         <TouchableOpacity
           onPress={() => setSecure(!secure)}
           style={styles.eyeIcon}

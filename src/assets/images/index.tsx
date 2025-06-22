@@ -41,5 +41,21 @@ export default  {
   Japanese: require('../images/Japanese.png'),
   Turkish: require('../images/Turkish.png'),
   English: require('../images/Uk.jpg'),
+
+  //badges
+  True: require('../images/True.png'),
+  MostlyTrue: require('../images/MostlyTrue.png'),
+  PartiallyTrue: require('../images/PartiallyTrue.png'),
+  MostlyFalse: require('../images/MostlyFalse.png'),
+  PantsOnFire: require('../images/PantsOnFire.png'),
+  Unverified: require('../images/Unverified.png'),
+  Unknown: require('../images/Unknown.png'),
+  Disputed: require('../images/Disputed.png'),
+  Misleading: require('../images/Misleading.png'),
+  VeryLow: require('../images/VeryLow.png'),
+  Mixed: require('../images/Mixed.png'),
+  VeryHigh: require('../images/VeryHigh.png'),
+
+
   
 }
