@@ -14,10 +14,10 @@ const OTPScreen = ({ navigation, route }) => {
   const otpRef = useRef(null);
   const email = route?.params?.email || 'example@gmail.com';
 
-  const HandleOnComplete = async (otp)=>{
-    navigation.replace(STRINGS.VerifiedScreen)
-     console.log(otp)
-  }
+  const HandleOnComplete = async otp => {
+    navigation.replace(STRINGS.VerifiedScreen);
+    console.log(otp);
+  };
 
   return (
     <View style={[styles.Main, { backgroundColor: colors.background }]}>
@@ -25,16 +25,27 @@ const OTPScreen = ({ navigation, route }) => {
       <View style={styles.EmailContainer}>
         <Image style={styles.EmailIcon} source={images.EmailIcon} />
         <CustomText
-          style={[Fonts.large, { color: colors.text, textAlign: 'center', marginVertical: 10 }]}
+          style={[
+            Fonts.large,
+            { color: colors.text, textAlign: 'center', marginVertical: 10 },
+          ]}
           stringKey="VerifyYourEmail"
         />
 
         <View style={styles.messageWrapper}>
-          <Text style={[Fonts.medium, { color: colors.text, textAlign: 'center', lineHeight:25 }]}>
+          <Text
+            style={[
+              Fonts.medium,
+              { color: colors.text, textAlign: 'center', lineHeight: 25 },
+            ]}
+          >
             {localizedStrings.VerificationCodeSended}
             <Text style={{ color: colors.accent }}> ({email}).</Text>
           </Text>
-             <CustomText style={[Fonts.medium, {color:colors.text, textAlign:'center'}]} stringKey='PleaseVerifyYourEmailGetStarted'/>
+          <CustomText
+            style={[Fonts.medium, { color: colors.text, textAlign: 'center' }]}
+            stringKey="PleaseVerifyYourEmailGetStarted"
+          />
         </View>
 
         <CustomText
@@ -44,18 +55,29 @@ const OTPScreen = ({ navigation, route }) => {
       </View>
       <View>
         <OTPInput
-        inputStyle={{color:colors.text}}
+          inputStyle={{ color: colors.text }}
           ref={otpRef}
           onOTPComplete={otp => {
             HandleOnComplete(otp);
           }}
         />
       </View>
-      <View >
-        <CustomText style={[Fonts.medium,styles.AskingAboutEmail, {color:colors.text}]} stringKey='DidntReceiveAnEmail'/>
-        <CustomButton onPress={()=>{}} title={localizedStrings.ResendEmail}/>
+      <View>
+        <CustomText
+          style={[
+            Fonts.medium,
+            styles.AskingAboutEmail,
+            { color: colors.text },
+          ]}
+          stringKey="DidntReceiveAnEmail"
+        />
+        <CustomButton
+          onPress={() => {
+            navigation.navigate(STRINGS.VerifiedScreen);
+          }}
+          title={localizedStrings.ResendEmail}
+        />
       </View>
-
     </View>
   );
 };
@@ -71,7 +93,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     // paddingHorizontal: 20,
     // marginTop: 20,
-
   },
   EmailIcon: {
     height: 121,
@@ -82,13 +103,13 @@ const styles = StyleSheet.create({
     marginTop: 10,
     // paddingHorizontal: 10,
   },
-    borderStyleBase: {
+  borderStyleBase: {
     width: 30,
-    height: 45
+    height: 45,
   },
 
   borderStyleHighLighted: {
-    borderColor: "#03DAC6",
+    borderColor: '#03DAC6',
   },
 
   underlineStyleBase: {
@@ -99,10 +120,10 @@ const styles = StyleSheet.create({
   },
 
   underlineStyleHighLighted: {
-    borderColor: "#03DAC6",
+    borderColor: '#03DAC6',
   },
-  AskingAboutEmail:{
-    marginVertical:40,
-    textAlign:'center',
-  }
+  AskingAboutEmail: {
+    marginVertical: 40,
+    textAlign: 'center',
+  },
 });

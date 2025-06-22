@@ -72,7 +72,6 @@ const App = () => {
             ref={ref => NavigationService.setTopLevelNavigator(ref)}
           >
             <Stack.Navigator screenOptions={{ headerShown: false }}>
-
               <Stack.Screen
                 name={STRINGS.SplashScreen}
                 component={SplashScreen}
@@ -85,18 +84,39 @@ const App = () => {
                 name={STRINGS.SignUpScreen}
                 component={SignUpScreen}
               />
-              <Stack.Screen name={STRINGS.HomeScreen} component={HomeScreen} />
+
               <Stack.Screen name={STRINGS.OTPScreen} component={OTPScreen} />
-              <Stack.Screen name={STRINGS.WelcomeScreen} component={WelcomeScreen} />
-              <Stack.Screen name={STRINGS.ThemeScreen} component={ThemeScreen} />
-              <Stack.Screen name={STRINGS.SocialScreen} component={SocialScreen} />
-              <Stack.Screen name={STRINGS.HobbiesScreen} component={HobbiesScreen} />
-              <Stack.Screen name={STRINGS.LocationScreen} component={LocationScreen} />
-              <Stack.Screen name={STRINGS.NotificationScreen} component={NotificationScreen} />
-              <Stack.Screen name={STRINGS.VerifiedScreen} component={VerifiedScreen} />
+              <Stack.Screen
+                name={STRINGS.VerifiedScreen}
+                component={VerifiedScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.WelcomeScreen}
+                component={WelcomeScreen}
+              />
 
+              <Stack.Screen
+                name={STRINGS.ThemeScreen}
+                component={ThemeScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.SocialScreen}
+                component={SocialScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.HobbiesScreen}
+                component={HobbiesScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.LocationScreen}
+                component={LocationScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.NotificationScreen}
+                component={NotificationScreen}
+              />
 
-
+              <Stack.Screen name={STRINGS.HomeScreen} component={HomeScreen} />
             </Stack.Navigator>
           </NavigationContainer>
         </GestureHandlerRootView>
