@@ -59,7 +59,7 @@ const CustomInput: React.FC<InputText> = ({
               onChangeText={onChange}
               value={Value}
               placeholder={t(placeholder)}
-              placeholderTextColor={'rgba(255, 255, 255, 0.41)'}
+              placeholderTextColor={colors.text}
               keyboardType={keyboardtype}
               secureTextEntry={isSecure}
               ref={reference}
@@ -79,11 +79,11 @@ const CustomInput: React.FC<InputText> = ({
           </Text>
           <View style={[styles.passwordContainer, containerstyle]}>
             <TextInput
-              style={[styles.input, Inputstyle]}
+              style={[styles.input, Inputstyle,]}
               onChangeText={onChange}
               value={Value}
               textAlignVertical="top"
-              placeholderTextColor={'#8C8979'}
+              placeholderTextColor={colors.text}
               placeholder={t(placeholder)}
               keyboardType={keyboardtype}
               secureTextEntry={isSecure}

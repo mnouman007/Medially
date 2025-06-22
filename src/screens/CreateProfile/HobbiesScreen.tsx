@@ -8,6 +8,7 @@ import images from '@src/assets/images'
 import { STRINGS } from '@src/constants/Strings'
 import CustomButton from '@src/components/CustomButton'
 import { useTranslation } from 'react-i18next'
+import { useSnackbar } from '@src/components/SnackbarProvider'
 
 
 
@@ -15,6 +16,7 @@ const HobbiesScreen = ({navigation}) => {
     const {colors} = useTheme();
     const {t} = useTranslation();
      const [selectedTags, setSelectedTags] = useState([]);
+     const {show} =useSnackbar();
 
   const toggleTag = (id:string) => {
     setSelectedTags((prev) =>
@@ -37,7 +39,7 @@ const HobbiesScreen = ({navigation}) => {
 
  const handleNavigation = async () => {
   if (selectedTags.length === 0) {
-    Alert.alert("Error", "Please select your Hobbies");
+    show("Please Select Your Hobbies ")
   } else {
     navigation.navigate(STRINGS.LocationScreen);
   }
@@ -63,7 +65,7 @@ const HobbiesScreen = ({navigation}) => {
             onPress={() => toggleTag(item.id)}
           >
            
-            <Image resizeMode='contain' style={styles.Icon} source={item?.icon}/>
+            <Image resizeMode='contain' style={[styles.Icon,{tintColor:colors.text}]} source={item?.icon}/>
             <Text style={[Fonts.medium, {color:colors.text, marginLeft:7}]}>{item.label}</Text>
           </TouchableOpacity>
         );

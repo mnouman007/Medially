@@ -7,10 +7,12 @@ import { Fonts } from '@src/theme/GlobalStyle';
 import images from '@src/assets/images';
 import CustomButton from '@src/components/CustomButton';
 import { STRINGS } from '@src/constants/Strings';
+import { useSnackbar } from '@src/components/SnackbarProvider';
 
 const SocialScreen = ({navigation}) => {
     const {colors} = useTheme();
     const [selected, setSelected] = useState('');
+    const {show} = useSnackbar();
 
 
     const socialIcons = [
@@ -26,16 +28,16 @@ const SocialScreen = ({navigation}) => {
 
 const handleNavigation = async()=>{
      if (selected !== '' ){
-        navigation.navigate(STRINGS.LocationScreen)
+        navigation.navigate(STRINGS.HobbiesScreen)
      }
      else {
-        Alert.alert("Error",'Please Connect an Account' )
+         show('Please Connect an Account' )
      }
 }
   return (
     <View style={[styles.Main,{backgroundColor:colors.background}]}>
      <View>
-        <Header leftTitle='3/5' progressBar={true} progress='60'/>
+        <Header leftTitle={selected ? '4/5' :'3/5'} progressBar={true} progress={selected ? '80' :'60'}/>
     </View>
      <View style={styles.Uppar}>
         <CustomText style={[Fonts.F247,{color:colors.text}]} stringKey='ConnectSocialMedia'/>
@@ -62,7 +64,7 @@ const handleNavigation = async()=>{
     </View>
     <View style={styles.ButtonContainer}>
         <CustomButton title='Next' onPress={()=>{handleNavigation()}}/>
-        <CustomButton title='skip' onPress={()=>{navigation.navigate(STRINGS.LocationScreen)}} type='primary' />
+        <CustomButton title='skip' onPress={()=>{navigation.navigate(STRINGS.HobbiesScreen)}} type='primary' />
     </View>
 
     </View>
