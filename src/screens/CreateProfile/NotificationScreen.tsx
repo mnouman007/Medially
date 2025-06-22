@@ -26,7 +26,7 @@ const NotificationScreen = ({ navigation }) => {
       <View style={styles.Mid}>
         <Image
           resizeMode="contain"
-          style={styles.Logo}
+          style={[styles.Logo,{tintColor:colors.text}]}
           source={images.Notification}
         />
         <CustomText

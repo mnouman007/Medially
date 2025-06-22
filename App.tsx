@@ -56,7 +56,9 @@ const App = () => {
                 name={STRINGS.SignUpScreen}
                 component={SignUpScreen}
               />
-              <Stack.Screen name={STRINGS.OTPScreen} component={OTPScreen} />
+              <Stack.Screen 
+              name={STRINGS.OTPScreen} 
+              component={OTPScreen} />
               <Stack.Screen
                 name={STRINGS.ThemeScreen}
                 component={ThemeScreen}
