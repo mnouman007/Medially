@@ -1,17 +1,16 @@
-
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import en from '@src/Language/en.json';
 import de from '@src/Language/de.json';
-import es from '@src/Language/es.json'
-import fr from '@src/Language/fr.json'
-import it from '@src/Language/it.json'
-import ja from '@src/Language/ja.json'
-import pt from '@src/Language/pt.json'
-import ru from '@src/Language/ru.json'
-import tr from '@src/Language/tr.json'
-import zh from '@src/Language/zh.json'
+import es from '@src/Language/es.json';
+import fr from '@src/Language/fr.json';
+import it from '@src/Language/it.json';
+import ja from '@src/Language/ja.json';
+import pt from '@src/Language/pt.json';
+import ru from '@src/Language/ru.json';
+import tr from '@src/Language/tr.json';
+import zh from '@src/Language/zh.json';
 
 const languageDetector = {
   type: 'languageDetector',

@@ -1,7 +1,8 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
 import { useTheme } from '@src/theme/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import * as React from 'react';
+
 interface CustomButton {
   onPress?: () => void;
   title?: string;
@@ -12,7 +13,7 @@ interface CustomButton {
   logo?: any;
   icon?: any;
   IconName?: any;
-  disable?: Boolean;
+  disable?: boolean;
 }
 const CustomButton: React.FC<CustomButton> = ({
   onPress,
@@ -23,7 +24,7 @@ const CustomButton: React.FC<CustomButton> = ({
   disable,
 }) => {
   const { colors } = useTheme();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   return (
     <View>
       {type === 'primary' ? (
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginVertical: 10,
   },
- 
+
   rightIcon: {
     height: 12,
     width: 8,
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 20,
     marginVertical: 10,
-    borderWidth:1,
+    borderWidth: 1,
   },
   mainText: {
     color: 'black',

@@ -1,8 +1,9 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect } from 'react';
-import images from '@src/assets/images';
-import { STRINGS } from '@src/constants/Strings';
+import { Image, StyleSheet, View } from 'react-native';
 import { useTheme } from '@src/theme/ThemeContext';
+import { STRINGS } from '@src/constants/Strings';
+import images from '@src/assets/images';
+import { useEffect } from 'react';
+import * as React from 'react';
 
 const SplashScreen = ({ navigation }) => {
   const { colors } = useTheme();
@@ -11,7 +12,7 @@ const SplashScreen = ({ navigation }) => {
       navigation.navigate(STRINGS.SigninScreen);
     }, 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [navigation]);
 
   return (
     <View style={[styles.Main, { backgroundColor: colors.background }]}>

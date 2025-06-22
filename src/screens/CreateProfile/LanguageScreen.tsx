@@ -39,18 +39,18 @@ const LanguageScreen = ({ navigation }) => {
   ];
 
   useEffect(() => {
-    AsyncStorage.getItem('selectedLanguage').then((lang) => {
-      const langObj = languages.find((l) => l.name === lang) || languages[0];
+    AsyncStorage.getItem('selectedLanguage').then(lang => {
+      const langObj = languages.find(l => l.name === lang) || languages[0];
       setSelectedLanguage(langObj);
     });
   }, []);
 
-  const changeLanguage = async (lang) => {
+  const changeLanguage = async lang => {
     await i18n.changeLanguage(lang);
     await AsyncStorage.setItem('selectedLanguage', lang);
   };
 
-  const handleLanguageSelect = (lang) => {
+  const handleLanguageSelect = lang => {
     setSelectedLanguage(lang);
     setShowDropdown(false);
   };
@@ -58,7 +58,7 @@ const LanguageScreen = ({ navigation }) => {
   const handleNavigation = async () => {
     if (selectedLanguage) {
       await changeLanguage(selectedLanguage.name);
-      navigation.navigate(STRINGS.SocialScreen);
+      navigation.navigate(STRINGS.ThemeScreen);
     }
   };
 
@@ -67,7 +67,10 @@ const LanguageScreen = ({ navigation }) => {
       <Header leftTitle="1/5" progressBar={true} progress="20" />
 
       <View style={styles.Uppar}>
-        <CustomText style={[Fonts.F247, { color: colors.text }]} stringKey="SelectLanguage" />
+        <CustomText
+          style={[Fonts.F247, { color: colors.text }]}
+          stringKey="SelectLanguage"
+        />
 
         <TouchableOpacity
           onPress={() => setShowDropdown(!showDropdown)}
@@ -75,9 +78,22 @@ const LanguageScreen = ({ navigation }) => {
         >
           {selectedLanguage && (
             <>
-              <Image source={selectedLanguage.flag} style={styles.dropdownFlag} />
-              <AntDesign name={showDropdown ? 'up' : 'down'} size={12} color={colors.text} />
-              <Text style={[Fonts.F147, styles.dropdownText, { color: colors.text }]}>
+              <Image
+                source={selectedLanguage.flag}
+                style={styles.dropdownFlag}
+              />
+              <AntDesign
+                name={showDropdown ? 'up' : 'down'}
+                size={12}
+                color={colors.text}
+              />
+              <Text
+                style={[
+                  Fonts.F147,
+                  styles.dropdownText,
+                  { color: colors.text },
+                ]}
+              >
                 {selectedLanguage.label}
               </Text>
             </>
@@ -86,14 +102,20 @@ const LanguageScreen = ({ navigation }) => {
 
         {showDropdown && (
           <View style={styles.dropdownList}>
-            {languages.map((item) => (
+            {languages.map(item => (
               <TouchableOpacity
                 key={item.name}
                 style={styles.dropdownItem}
                 onPress={() => handleLanguageSelect(item)}
               >
                 <Image source={item.flag} style={styles.dropdownFlag} />
-                <Text style={[Fonts.F147, styles.dropdownText, { color: colors.text }]}>
+                <Text
+                  style={[
+                    Fonts.F147,
+                    styles.dropdownText,
+                    { color: colors.text },
+                  ]}
+                >
                   {item.label}
                 </Text>
               </TouchableOpacity>
@@ -107,8 +129,8 @@ const LanguageScreen = ({ navigation }) => {
         />
 
         <FlatList
-          data={languages.filter((lang) => lang.name !== selectedLanguage?.name)}
-          keyExtractor={(item) => item.name}
+          data={languages.filter(lang => lang.name !== selectedLanguage?.name)}
+          keyExtractor={item => item.name}
           numColumns={3}
           contentContainerStyle={styles.grid}
           renderItem={({ item }) => (
@@ -117,7 +139,13 @@ const LanguageScreen = ({ navigation }) => {
               onPress={() => handleLanguageSelect(item)}
             >
               <Image source={item.flag} style={styles.flag} />
-              <Text style={[Fonts.F165, styles.languageText, { color: colors.text }]}>
+              <Text
+                style={[
+                  Fonts.F165,
+                  styles.languageText,
+                  { color: colors.text },
+                ]}
+              >
                 {item.label}
               </Text>
             </TouchableOpacity>
@@ -137,7 +165,6 @@ const LanguageScreen = ({ navigation }) => {
 };
 
 export default LanguageScreen;
-
 
 const styles = StyleSheet.create({
   Main: {
