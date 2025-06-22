@@ -4,25 +4,40 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useRef, useState } from 'react';
+import { useSnackbar } from '@src/components/SnackbarProvider';
+import {
+  PasswordInput,
+  CustomButton,
+  CustomInput,
+  CustomText,
+} from '@src/components';
 import images from '@src/assets/images';
-import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
-import CustomInput from '@src/components/CustomInput';
-import localizedStrings, { STRINGS } from '@src/constants/Strings';
-import PasswordInput from '@src/components/PasswordInput';
-import CustomButton from '@src/components/CustomButton';
+import { STRINGS } from '@src/constants/Strings';
 import { Fonts } from '@src/theme/GlobalStyle';
+import { useTranslation } from 'react-i18next';
+import { useRef, useState } from 'react';
+import * as React from 'react';
 
 const SigninScreen = ({ navigation }) => {
   const { colors } = useTheme();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const passwordRef = useRef(null);
+  const { show } = useSnackbar();
+  const handleSignIn = () => {
+    if (!email) {
+      show('Email Is Required');
+    } else if (!password) {
+      show('Password Is Required');
+    } else {
+      show('Sign In Done');
+    }
+  };
 
   return (
     <KeyboardAvoidingView
@@ -53,7 +68,7 @@ const SigninScreen = ({ navigation }) => {
           <View style={styles.InputContainers}>
             <View>
               <CustomInput
-                placeholder={localizedStrings.EnterEmailAddress}
+                placeholder={t('EnterEmailAddress')}
                 Value={email}
                 type="email"
                 keyboardtype="email-address"
@@ -66,7 +81,7 @@ const SigninScreen = ({ navigation }) => {
 
             <PasswordInput
               value={password}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder={t('EnterPassword')}
               onChangeText={value => setPassword(value)}
               reference={passwordRef}
               returnKeyType="done"
@@ -81,7 +96,7 @@ const SigninScreen = ({ navigation }) => {
             >
               <CustomText
                 stringKey="ForgotPassword"
-                style={[Fonts.small, { marginTop: -12, color: colors.text }]}
+                style={[Fonts.small, { marginTop: 0, color: colors.text }]}
               />
             </TouchableOpacity>
           </View>
@@ -89,16 +104,16 @@ const SigninScreen = ({ navigation }) => {
           <View style={styles.buttonContainer}>
             <CustomButton
               onPress={() => {
-                navigation.navigate(STRINGS.SignUpScreen);
+                handleSignIn();
               }}
-              title={localizedStrings.SignIn}
+              title="SignIn"
               type="primary"
             />
           </View>
 
           <View style={styles.DontHave}>
             <CustomText
-              style={[Fonts.heading, { color: colors.text }]}
+              style={[Fonts.heading, { color: colors.text, marginRight: 5 }]}
               stringKey="DontHaveAccount"
             />
             <TouchableOpacity
@@ -143,6 +158,7 @@ const styles = StyleSheet.create({
   },
   SignContainer: {
     flex: 0.1,
+    marginTop: 10,
   },
   InputContainers: {
     flex: 0.1,
@@ -151,7 +167,8 @@ const styles = StyleSheet.create({
     marginTop: 25,
   },
   ForgotContainer: {
-    marginVertical: 15,
+    marginTop: -10,
+    // backgroundColor:'red',
     alignSelf: 'flex-end',
   },
   HitSlop: {

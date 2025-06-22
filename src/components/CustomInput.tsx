@@ -1,15 +1,7 @@
-import {
-  StyleSheet,
-  TextInput,
-  TextInputProps,
-  TouchableOpacity,
-  View,
-  ViewStyle,
-  Text,
-} from 'react-native';
-import React, { useState } from 'react';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import { StyleSheet, TextInput, View, ViewStyle, Text } from 'react-native';
 import { useTheme } from '@src/theme/ThemeContext';
+import { useTranslation } from 'react-i18next';
+import * as React from 'react';
 
 interface InputText {
   onChange?: (text: string) => void;
@@ -22,7 +14,7 @@ interface InputText {
   ClearInput?: () => void;
   reference?: React.RefObject<TextInput>;
   returnkeytype?: 'done' | 'go' | 'next' | 'search' | 'send';
-  onsubmitediting?: TextInputProps['onsubmitediting'];
+  onsubmitediting?: () => void;
   Inputstyle?: ViewStyle;
   multiline?: boolean;
   type?: string;
@@ -36,10 +28,8 @@ const CustomInput: React.FC<InputText> = ({
   onChange,
   placeholder,
   keyboardtype,
-  ClearIcon,
   isSecure = false,
   containerstyle,
-  ClearInput,
   reference,
   returnkeytype,
   onsubmitediting,
@@ -49,11 +39,14 @@ const CustomInput: React.FC<InputText> = ({
   title,
 }) => {
   const { colors } = useTheme();
+  const { t } = useTranslation();
   return (
     <View>
       {type === 'email' ? (
         <>
-          <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+          <Text style={[styles.heading, { color: colors.text }]}>
+            {t(title)}
+          </Text>
           <View
             style={[
               styles.Container,
@@ -65,7 +58,7 @@ const CustomInput: React.FC<InputText> = ({
               style={[styles.input, Inputstyle, { color: colors.text }]}
               onChangeText={onChange}
               value={Value}
-              placeholder={placeholder}
+              placeholder={t(placeholder)}
               placeholderTextColor={'rgba(255, 255, 255, 0.41)'}
               keyboardType={keyboardtype}
               secureTextEntry={isSecure}
@@ -81,7 +74,9 @@ const CustomInput: React.FC<InputText> = ({
         </>
       ) : (
         <>
-          <Text style={[styles.heading, { color: colors.text }]}>{title}</Text>
+          <Text style={[styles.heading, { color: colors.text }]}>
+            {t(title)}
+          </Text>
           <View style={[styles.passwordContainer, containerstyle]}>
             <TextInput
               style={[styles.input, Inputstyle]}
@@ -89,7 +84,7 @@ const CustomInput: React.FC<InputText> = ({
               value={Value}
               textAlignVertical="top"
               placeholderTextColor={'#8C8979'}
-              placeholder={placeholder}
+              placeholder={t(placeholder)}
               keyboardType={keyboardtype}
               secureTextEntry={isSecure}
               ref={reference}

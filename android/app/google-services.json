@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "533871683940",
+    "project_id": "medially-761d2",
+    "storage_bucket": "medially-761d2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:533871683940:android:bca391e14010fef297b271",
+        "android_client_info": {
+          "package_name": "com.medially"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkYD5Q9KvSFZD7gI1vfmE3k7wvKlbi90Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,4 +1,61 @@
 export default  {
   SplashLogo: require('../images/Splash.png'),
   Logo: require('../images/Logo.png'),
+  Verification: require('../images/Verification.png'),
+  EmailIcon: require('../images/EmailIcon.png'),
+  ThemeIcon: require('../images/ThemeIcon.png'),
+  pinterest: require('../images/Pinterest.png'),
+  facebook: require('../images/Facebook.png'),
+  instagram: require('../images/Instagram.png'),
+  TikTok: require('../images/Tiktok.png'),
+  X: require('../images/X.png'),
+  Reddit: require('../images/Reddit.png'),
+  Youtube: require('../images/youtube.png'),
+  Linkedin: require('../images/Linkedin.png'),
+  check: require('../images/Check.png'),
+  Photography: require('../images/camera-svgrepo-com.png'),
+  travel: require('../images/travel-svgrepo-com.png'),
+  Music: require('../images/music-library-2-svgrepo-com.png'),
+  Business: require('../images/business-finance-corporate-8-svgrepo-com.png'),
+  Movies: require('../images/display-svgrepo-com.png'),
+  Reading: require('../images/book-svgrepo-com.png'),
+  Gym: require('../images/dumbbell-svgrepo-com.png'),
+  Finance: require('../images/business-suite-svgrepo-com.png'),
+  Fashion: require('../images/woman-fashion-clothes-svgrepo-com.png'),
+  Art: require('../images/arts-and-crafts-svgrepo-com.png'),
+  Animal: require('../images/animal-footprint-svgrepo-com.png'),
+  Location: require('../images/Location.png'),
+  Notification: require('../images/Notification.png'),
+  AllSet: require('../images/Allset.png'),
+  
+
+  //flags
+
+  Portuguese: require('../images/Portuguese.png'),
+  French: require('../images/French.png'),
+  Chinese: require('../images/Chinese.png'),
+  Italian: require('../images/Italian.png'),
+  German: require('../images/German.png'),
+  Spanish: require('../images/Spanish.png'),
+  Russia: require('../images/Russia.png'),
+  Japanese: require('../images/Japanese.png'),
+  Turkish: require('../images/Turkish.png'),
+  English: require('../images/Uk.jpg'),
+
+  //badges
+  True: require('../images/True.png'),
+  MostlyTrue: require('../images/MostlyTrue.png'),
+  PartiallyTrue: require('../images/PartiallyTrue.png'),
+  MostlyFalse: require('../images/MostlyFalse.png'),
+  PantsOnFire: require('../images/PantsOnFire.png'),
+  Unverified: require('../images/Unverified.png'),
+  Unknown: require('../images/Unknown.png'),
+  Disputed: require('../images/Disputed.png'),
+  Misleading: require('../images/Misleading.png'),
+  VeryLow: require('../images/VeryLow.png'),
+  Mixed: require('../images/Mixed.png'),
+  VeryHigh: require('../images/VeryHigh.png'),
+
+
+  
 }

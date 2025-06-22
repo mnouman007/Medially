@@ -1,3 +1,5 @@
+import { Fonts } from '@src/theme/GlobalStyle';
+import { useTheme } from '@src/theme/ThemeContext';
 import React, {
   useState,
   useRef,
@@ -5,60 +7,40 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from 'react';
-import {View, TextInput, StyleSheet, Animated} from 'react-native';
+import {
+  View,
+  TextInput,
+  StyleSheet,
+  TouchableWithoutFeedback,
+} from 'react-native';
 
 interface OTPInputProps {
   length?: number;
   onOTPComplete?: (otp: string) => void;
-  inputStyle?: string,
 }
 
 const OTPInput = forwardRef(
-  ({length = 4, onOTPComplete,inputStyle}: OTPInputProps, ref,) => {
+  ({ length = 5, onOTPComplete }: OTPInputProps, ref) => {
     const [otp, setOtp] = useState(new Array(length).fill(''));
-
-    const [focusedIndex, setFocusedIndex] = useState(0);
-    const animations = useRef(
-      new Array(length).fill(null).map(() => new Animated.Value(1)),
-    ).current;
     const inputsRef = useRef<Array<TextInput | null>>([]);
+    const { colors } = useTheme();
 
     useEffect(() => {
-      if (otp.join('').length === length) {
-        onOTPComplete(otp.join(''));
+      if (otp.join('').length === length && !otp.includes('')) {
+        onOTPComplete?.(otp.join(''));
       }
     }, [otp]);
 
     useImperativeHandle(ref, () => ({
-      resetOTP,
+      resetOTP: () => {
+        setOtp(new Array(length).fill(''));
+        inputsRef.current[0]?.focus();
+      },
     }));
 
-    const resetOTP = () => {
-      setOtp(new Array(length).fill(''));
-      setFocusedIndex(0);
-      inputsRef.current[0]?.focus();
-    };
-
-    const handleFocus = (index: number) => {
-      setFocusedIndex(index);
-      Animated.spring(animations[index], {
-        toValue: 1.2,
-        friction: 3,
-        tension: 40,
-        useNativeDriver: true,
-      }).start();
-    };
-
-    const handleBlur = (index: number) => {
-      Animated.spring(animations[index], {
-        toValue: 1,
-        friction: 3,
-        tension: 40,
-        useNativeDriver: true,
-      }).start();
-    };
-
     const handleChange = (value: string, index: number) => {
+      if (value.length > 1) return;
+
       const newOtp = [...otp];
       newOtp[index] = value;
       setOtp(newOtp);
@@ -69,40 +51,38 @@ const OTPInput = forwardRef(
     };
 
     const handleKeyPress = (e: any, index: number) => {
-      if (e.nativeEvent.key === 'Backspace' && index > 0 && otp[index] === '') {
+      if (e.nativeEvent.key === 'Backspace' && otp[index] === '' && index > 0) {
+        const newOtp = [...otp];
+        newOtp[index - 1] = '';
+        setOtp(newOtp);
         inputsRef.current[index - 1]?.focus();
       }
     };
 
     return (
       <View style={styles.container}>
-        {otp.map((_, index) => (
-          <Animated.View
-            key={index}
-            style={[
-              styles.inputContainer,
-              {
-                borderColor:
-                  focusedIndex === index || otp[index] !== ''
-                    ? '#EB008B'
-                    : '#8C8979',
-              },
-              {transform: [{scale: animations[index]}]},
-            ]}>
-            <TextInput
-              ref={ref => (inputsRef.current[index] = ref)}
-              style={[styles.input,inputStyle]}
-              keyboardType="numeric"
-              maxLength={1}
-              value={otp[index]}
-              onFocus={() => handleFocus(index)}
-              onBlur={() => handleBlur(index)}
-              onChangeText={value => handleChange(value, index)}
-              onKeyPress={e => handleKeyPress(e, index)}
-              autoFocus={index === 0}
-            />
-          </Animated.View>
-        ))}
+        <TouchableWithoutFeedback onPress={() => inputsRef.current[0]?.focus()}>
+          <View style={styles.otpRow}>
+            {otp.map((digit, index) => (
+              <TextInput
+                key={index}
+                ref={ref => (inputsRef.current[index] = ref)}
+                style={[Fonts.large, styles.otpInput, { color: colors.text }]}
+                keyboardType="number-pad"
+                maxLength={1}
+                value={digit}
+                onChangeText={text => handleChange(text, index)}
+                onKeyPress={e => handleKeyPress(e, index)}
+                placeholder="–"
+                placeholderTextColor={colors.text}
+                autoFocus={index === 0}
+                selectionColor="transparent"
+              />
+            ))}
+          </View>
+        </TouchableWithoutFeedback>
+
+        <View style={styles.underline} />
       </View>
     );
   },
@@ -110,23 +90,25 @@ const OTPInput = forwardRef(
 
 const styles = StyleSheet.create({
   container: {
+    alignItems: 'center',
+    paddingTop: 10,
+  },
+
+  otpRow: {
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-between',
+    width: '60%',
   },
-  inputContainer: {
-    borderWidth: 2,
-    borderColor:'#EB008B',
-    borderRadius: 12,
-    marginRight: 5,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-  },
-  input: {
-    fontSize: 24,
+  otpInput: {
     textAlign: 'center',
-    padding: 0,
     width: 30,
-    
+    height: 70,
+  },
+  underline: {
+    width: '80%',
+    height: 1,
+    backgroundColor: '#fff',
+    marginTop: 10,
   },
 });
 

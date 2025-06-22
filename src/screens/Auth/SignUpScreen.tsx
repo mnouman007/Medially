@@ -13,18 +13,19 @@ import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
 import images from '@src/assets/images';
 import CustomInput from '@src/components/CustomInput';
-import localizedStrings from '@src/constants/Strings';
+import  { STRINGS } from '@src/constants/Strings';
 import PasswordInput from '@src/components/PasswordInput';
 import CustomButton from '@src/components/CustomButton';
 import PhoneInput from 'react-native-phone-input';
 import { Fonts } from '@src/theme/GlobalStyle';
+import { useSnackbar } from '@src/components/SnackbarProvider';
 const countryPhoneLengths = {
   US: 10, // USA: 10 digits
   IN: 10, // India: 10 digits
   UK: 10, // UK: 10 digits
   PK: 10, // Pakistan: 11 digits
   AU: 9,
-  // Australia: 9 digits
+   // Australia: 9 digits
 };
 
 const SignUpScreen = ({ navigation }) => {
@@ -33,15 +34,19 @@ const SignUpScreen = ({ navigation }) => {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState({
+    name: 'United Kingdom',
+    dialCode: '+44',
+    flag: '🇬🇧',
+    iso2: 'gb',
+  });
   const [pass, setPass] = useState('');
   const [password, setPassword] = useState('');
   const [formattedValue, setFormattedValue] = useState('');
-  const [error, setError] = useState({ name: '', phone: '' });
   const [countryCode, setCountryCode] = useState('US');
   const maxLength = countryPhoneLengths[countryCode] || 10;
   const [value, setValue] = useState('');
-
+  const{show}= useSnackbar();
   const LastNameRef = useRef(null);
   const emailRef = useRef(null);
   const usernameRef = useRef(null);
@@ -49,6 +54,39 @@ const SignUpScreen = ({ navigation }) => {
   const passRef = useRef(null);
   const passwordRef = useRef(null);
   const phoneInput = useRef<PhoneInput>(null);
+
+
+ const handlePhoneChange = text => {
+    const localNumber = text.replace(/\D/g, '').slice(-10);
+    if (localNumber.length <= maxLength) {
+      setFormattedValue(text);
+    }
+  };
+  const handleSignUp=()=>{
+    if (!firstName){
+    show("First Name Is Required")
+    }
+    else if (!lastName){
+      show("Last Name Is Required")
+    }else if (!username){
+      show("UserName Is Required")
+    }
+    else if (!email){
+      show("Email Is Required")
+    }
+    else if (!phone){
+      show("Phone Number Is Required")
+    }
+    else if (!pass){
+      show("Password Is Required")
+    }
+    else if (!password){
+      show("Confirm your Password")
+    }
+    else{
+      navigation.navigate(STRINGS.OTPScreen,{email:email})
+    }
+  }
 
   return (
     <KeyboardAvoidingView
@@ -77,7 +115,7 @@ const SignUpScreen = ({ navigation }) => {
               stringKey="PleaseEnterCredentialsSignUp"
               style={[
                 Fonts.medium,
-                { textAlign: 'center', marginTop: 15, color: colors.text },
+                { textAlign: 'center', marginTop: 20, color: colors.text },
               ]}
             />
           </View>
@@ -86,7 +124,7 @@ const SignUpScreen = ({ navigation }) => {
             <View style={styles.row}>
               <View style={styles.halfWidth}>
                 <CustomInput
-                  placeholder={localizedStrings.FirstName}
+                  placeholder='FirstName'
                   Value={firstName}
                   type="email"
                   keyboardtype="default"
@@ -100,7 +138,7 @@ const SignUpScreen = ({ navigation }) => {
               <View style={styles.halfWidth}>
                 <CustomInput
                   reference={LastNameRef}
-                  placeholder={localizedStrings.LastName}
+                  placeholder='LastName'
                   Value={lastName}
                   type="email"
                   keyboardtype="default"
@@ -114,7 +152,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <CustomInput
               reference={usernameRef}
-              placeholder={localizedStrings.EnterUsername}
+              placeholder='EnterUsername'
               Value={username}
               type="email"
               keyboardtype="default"
@@ -126,7 +164,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <CustomInput
               reference={emailRef}
-              placeholder={localizedStrings.EnterEmailAddress}
+              placeholder='EnterEmailAddress'
               Value={email}
               type="email"
               keyboardtype="email-address"
@@ -136,61 +174,46 @@ const SignUpScreen = ({ navigation }) => {
               title="Email"
             />
 
-            {/* <CustomText
-              stringKey="PhoneNumber"
-              type="heading"
-              style={styles.inputLabel}
-            /> */}
-            {/* <PhoneInput
-                
-                    ref={phoneInput}
-                    containerStyle={[styles.phoneContainer,{borderColor: colors.text,}]}
-                    textContainerStyle={[styles.phoneNumber,{borderBottomWidth:1, borderColor:'red', width:'100%'}]}
-                    defaultValue={value}
-                    defaultCode="US"
-                    layout="first"
-                    onChangeText={text => setValue(text)}
-                    onChangeFormattedText={text => setFormattedValue(text)}
-                    onChangeCountry={country => {
-                      setCountryCode(country.cca2);
-                      setValue('');
-                      setFormattedValue('');
-                    }}
-                    textInputProps={{
-                      maxLength: maxLength || 15,
-                      keyboardType: 'numeric',
-                    }}
-                  /> */}
-            {/* <View style={[styles.container, { marginBottom: 25 }]}>
-              <PhoneInput
-                ref={phoneRef}
-                initialCountry="uk"
-                textStyle={{
-                  fontSize: 16,
-                  color: colors.text,
-                  fontFamily: 'Nunito-Regular',
-                }}
-                value={phone}
-                onChangePhoneNumber={number => setPhone(number)}
-                style={{
-                  marginHorizontal: 10,
-                  marginTop: 4,
-                  padding: 12,
-                  borderBottomWidth: 1,
-                  borderColor: colors.text,
-                  borderRadius: 8,
-                }}
-                textProps={{
-                  returnKeyType: 'next',
-                  onSubmitEditing: () => passRef.current?.focus(),
-                  keyboardType: 'phone-pad',
-                }}
+            <CustomText
+                stringKey="PhoneNumber"
+                style={[
+                  Fonts.heading,
+                  ,
+                  {
+                    color: colors.text,
+                    marginLeft: 10,
+                  },
+                ]}
               />
-            </View> */}
+            <View style={[styles.container, { marginBottom: 25 }]}>
+<PhoneInput
+  ref={phoneInput}
+  initialCountry="gb"
+  value={value}
+  onChangePhoneNumber={handlePhoneChange}
+  style={{
+    marginTop: 4,
+    padding: 12,
+    borderBottomWidth: 1,
+    borderColor: colors.text,
+    borderRadius: 8,
+  }}
+  textStyle={{
+    fontSize: 16,
+    color: colors.text,
+    fontFamily: 'Nunito-Regular',
+  }}
+  textProps={{
+    returnKeyType: 'next',
+    onSubmitEditing: () => passRef.current?.focus(),
+    keyboardType: 'phone-pad',
+  }}
+/>
+            </View>
 
             <PasswordInput
               value={pass}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder='EnterPassword'
               onChangeText={value => setPass(value)}
               reference={passRef}
               returnKeyType="next"
@@ -200,7 +223,7 @@ const SignUpScreen = ({ navigation }) => {
 
             <PasswordInput
               value={password}
-              placeholder={localizedStrings.EnterPassword}
+              placeholder='EnterPassword'
               onChangeText={value => setPassword(value)}
               reference={passwordRef}
               returnKeyType="done"
@@ -211,8 +234,8 @@ const SignUpScreen = ({ navigation }) => {
 
           <View style={styles.buttonContainer}>
             <CustomButton
-              onPress={() => {}}
-              title={localizedStrings.SignUp}
+              onPress={() => {handleSignUp()}}
+              title='SignUp'
               type="primary"
             />
           </View>
@@ -248,7 +271,7 @@ const SignUpScreen = ({ navigation }) => {
               <CustomText
                 stringKey="TermsOfService"
                 style={[
-                  Fonts.F18,
+                  Fonts.heading,
                   ,
                   {
                     color: colors.accent,
@@ -262,7 +285,7 @@ const SignUpScreen = ({ navigation }) => {
               <CustomText
                 stringKey="PrivacyPolicy"
                 style={[
-                  Fonts.F18,
+                  Fonts.heading,
                   ,
                   {
                     color: colors.accent,
@@ -295,7 +318,9 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   SignContainer: {
+    marginTop:10,
     marginBottom: 20,
+
   },
   row: {
     flexDirection: 'row',

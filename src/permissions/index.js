@@ -1,4 +1,4 @@
-import {launchImageLibrary, launchCamera, launchVideo} from 'react-native-image-picker';
+// import {launchImageLibrary, launchCamera, launchVideo} from 'react-native-image-picker';
 import {
   request,
   check,
@@ -11,23 +11,37 @@ import {
 import DeviceInfo from 'react-native-device-info';
 import { Alert, Platform } from 'react-native';
 
-
-export const getStoragePermissions = async (onAllowed) => {
+export const getStoragePermissions = async onAllowed => {
   const androidVersion = DeviceInfo.getSystemVersion();
   let versionNumber = parseFloat(androidVersion.split('.')[0]);
   let permissionsToRequest = [];
   switch (Platform.OS) {
     case 'android':
       permissionsToRequest =
-      versionNumber <= 12? [PERMISSIONS.ANDROID.CAMERA,PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE]: [PERMISSIONS.ANDROID.CAMERA,PERMISSIONS.ANDROID.READ_MEDIA_IMAGES,PERMISSIONS.ANDROID.READ_MEDIA_VIDEO];
+        versionNumber <= 12
+          ? [
+              PERMISSIONS.ANDROID.CAMERA,
+              PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+              PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
+            ]
+          : [
+              PERMISSIONS.ANDROID.CAMERA,
+              PERMISSIONS.ANDROID.READ_MEDIA_IMAGES,
+              PERMISSIONS.ANDROID.READ_MEDIA_VIDEO,
+            ];
       break;
     case 'ios':
-      permissionsToRequest = [PERMISSIONS.IOS.CAMERA,PERMISSIONS.IOS.MEDIA_LIBRARY,PERMISSIONS.IOS.PHOTO_LIBRARY,PERMISSIONS.IOS.PHOTO_LIBRARY_ADD_ONLY];
+      permissionsToRequest = [
+        PERMISSIONS.IOS.CAMERA,
+        PERMISSIONS.IOS.MEDIA_LIBRARY,
+        PERMISSIONS.IOS.PHOTO_LIBRARY,
+        PERMISSIONS.IOS.PHOTO_LIBRARY_ADD_ONLY,
+      ];
       break;
     default:
       break;
   }
-  
+
   const results = await requestMultiple(permissionsToRequest, {
     title: 'App Name',
     message: 'App Name would like access to your Storage',
@@ -82,15 +96,17 @@ export const getStoragePermissions = async (onAllowed) => {
   } else {
     onAllowed(false);
   }
-
 };
 
-export const getLocationPermissions = async (onAllowed) => {
+export const getLocationPermissions = async onAllowed => {
   let permissionsToRequest = [];
 
   switch (Platform.OS) {
     case 'android':
-      permissionsToRequest = [PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION]
+      permissionsToRequest = [
+        PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
+        PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+      ];
       break;
     case 'ios':
       permissionsToRequest = [PERMISSIONS.IOS.LOCATION_WHEN_IN_USE];
@@ -154,12 +170,15 @@ export const getLocationPermissions = async (onAllowed) => {
     onAllowed(false);
   }
 };
-export const getAudioRecordingPermissions = async (onAllowed) => {
+export const getAudioRecordingPermissions = async onAllowed => {
   let permissionsToRequest = [];
 
   switch (Platform.OS) {
     case 'android':
-      permissionsToRequest = [PERMISSIONS.ANDROID.RECORD_AUDIO,PERMISSIONS.ANDROID.READ_MEDIA_AUDIO];
+      permissionsToRequest = [
+        PERMISSIONS.ANDROID.RECORD_AUDIO,
+        PERMISSIONS.ANDROID.READ_MEDIA_AUDIO,
+      ];
       break;
     case 'ios':
       permissionsToRequest = [PERMISSIONS.IOS.MICROPHONE];
@@ -223,7 +242,7 @@ export const getAudioRecordingPermissions = async (onAllowed) => {
     onAllowed(false);
   }
 };
-export const getContactPermissions = async (onAllowed) => {
+export const getContactPermissions = async onAllowed => {
   let permissionsToRequest = [];
 
   switch (Platform.OS) {
@@ -293,47 +312,40 @@ export const getContactPermissions = async (onAllowed) => {
   }
 };
 
-export const captureImageFrom_Camera=(onSuccess,onFail,)=>{
-    let options = {
-      mediaType:'photo',
-      maxWidth: 800,
-      maxHeight: 800
-    };
-    launchCamera(options, response => 
-      {
-      // if (response.didCancel) {
-      //  alert('User cancelled camera picker');
-      //   return;
-      // } else if (response.errorCode == 'camera_unavailable') {
-      //   alert('Camera not available on device');
-      //   return;
-      // } else if (response.errorCode == 'permission') {
-      //   alert('Permission not satisfied');
-      //   return;
-      // } else if (response.errorCode == 'others') {
-      //   alert(response.errorMessage);
-      //   return;
-      // }
-      if(response?.assets)
-      {
-        onSuccess(response?.assets[0])
-      }
-      else
-      {
-        onFail()
-      }
-     
-     
-    });
-}
-export const captureVideoFrom_Camera=(onSuccess,onFail)=>{
+export const captureImageFrom_Camera = (onSuccess, onFail) => {
   let options = {
-    mediaType:'video',
+    mediaType: 'photo',
     maxWidth: 800,
-    maxHeight: 800
+    maxHeight: 800,
   };
-  launchCamera(options, response => 
-    {
+  launchCamera(options, response => {
+    // if (response.didCancel) {
+    //  alert('User cancelled camera picker');
+    //   return;
+    // } else if (response.errorCode == 'camera_unavailable') {
+    //   alert('Camera not available on device');
+    //   return;
+    // } else if (response.errorCode == 'permission') {
+    //   alert('Permission not satisfied');
+    //   return;
+    // } else if (response.errorCode == 'others') {
+    //   alert(response.errorMessage);
+    //   return;
+    // }
+    if (response?.assets) {
+      onSuccess(response?.assets[0]);
+    } else {
+      onFail();
+    }
+  });
+};
+export const captureVideoFrom_Camera = (onSuccess, onFail) => {
+  let options = {
+    mediaType: 'video',
+    maxWidth: 800,
+    maxHeight: 800,
+  };
+  launchCamera(options, response => {
     // if (response.didCancel) {
     //   alert('User cancelled camera picker');
     //   return;
@@ -347,57 +359,20 @@ export const captureVideoFrom_Camera=(onSuccess,onFail)=>{
     //   alert(response.errorMessage);
     //   return;
     // }
-    if(response?.assets)
-    {
-      onSuccess(response?.assets[0])
+    if (response?.assets) {
+      onSuccess(response?.assets[0]);
+    } else {
+      onFail();
     }
-    else
-    {
-      onFail()
-    }
-   
-   
   });
-}
-export const pickImageFrom_Gallery=(onSuccess,onFail)=>{
-    let options = {
-      mediaType:'photo',
-      maxWidth: 800,
-      maxHeight: 800
-    };
-    launchImageLibrary(options, (response) => {
-      // if (response.didCancel) {
-      //   alert("User cancelled media picker");
-      //   return;
-      // } else if (response.errorCode == "camera_unavailable") {
-      //   alert("Camera not available on device");
-      //   return;
-      // } else if (response.errorCode == "permission") {
-      //   alert("Permission not satisfied");
-      //   return;
-      // } else if (response.errorCode == "others") {
-      //   alert(response.errorMessage);
-      //   return;
-      // }
-      if(response?.assets)
-      {
-      
-        onSuccess(response?.assets[0])
-      }
-      else
-      {
-        onFail()
-      }
-    })
-    
-}
-export const pickVideoFrom_Gallery=(onSuccess,onFail)=>{
+};
+export const pickImageFrom_Gallery = (onSuccess, onFail) => {
   let options = {
-    mediaType:'video',
+    mediaType: 'photo',
     maxWidth: 800,
-    maxHeight: 800
+    maxHeight: 800,
   };
-  launchImageLibrary(options, (response) => {
+  launchImageLibrary(options, response => {
     // if (response.didCancel) {
     //   alert("User cancelled media picker");
     //   return;
@@ -411,15 +386,37 @@ export const pickVideoFrom_Gallery=(onSuccess,onFail)=>{
     //   alert(response.errorMessage);
     //   return;
     // }
-    if(response?.assets)
-    {
-
-      onSuccess(response?.assets[0])
+    if (response?.assets) {
+      onSuccess(response?.assets[0]);
+    } else {
+      onFail();
     }
-    else
-    {
-      onFail()
+  });
+};
+export const pickVideoFrom_Gallery = (onSuccess, onFail) => {
+  let options = {
+    mediaType: 'video',
+    maxWidth: 800,
+    maxHeight: 800,
+  };
+  launchImageLibrary(options, response => {
+    // if (response.didCancel) {
+    //   alert("User cancelled media picker");
+    //   return;
+    // } else if (response.errorCode == "camera_unavailable") {
+    //   alert("Camera not available on device");
+    //   return;
+    // } else if (response.errorCode == "permission") {
+    //   alert("Permission not satisfied");
+    //   return;
+    // } else if (response.errorCode == "others") {
+    //   alert(response.errorMessage);
+    //   return;
+    // }
+    if (response?.assets) {
+      onSuccess(response?.assets[0]);
+    } else {
+      onFail();
     }
-  })
-  
-}
+  });
+};

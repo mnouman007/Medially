@@ -1,20 +1,24 @@
-import React from 'react';
-import { StyleProp, Text, TextProps, TextStyle } from 'react-native';
-import { useTheme } from '@src/theme/ThemeContext';
-import { useLocalization } from '@src/constants/LocalizationContexts';
+import { Text, TextProps, TextStyle, StyleProp } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import * as React from 'react';
 
 interface CustomTextProps extends TextProps {
   style?: StyleProp<TextStyle>;
-  stringKey?: string;
+  stringKey: string;
 }
 
-const CustomText: React.FC<CustomTextProps> = ({ style, stringKey }) => {
-  const { colors } = useTheme();
-  const { localizedStrings } = useLocalization();
+const CustomText: React.FC<CustomTextProps> = ({
+  style,
+  stringKey,
+  ...rest
+}) => {
+  const { t } = useTranslation();
 
-  const textToRender = localizedStrings[stringKey];
-
-  return <Text style={style}>{textToRender}</Text>;
+  return (
+    <Text style={style} {...rest}>
+      {t(stringKey)}
+    </Text>
+  );
 };
 
 export default CustomText;
