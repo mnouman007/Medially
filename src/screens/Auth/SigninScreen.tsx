@@ -4,21 +4,23 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useRef, useState } from 'react';
+import { useSnackbar } from '@src/components/SnackbarProvider';
+import {
+  PasswordInput,
+  CustomButton,
+  CustomInput,
+  CustomText,
+} from '@src/components';
 import images from '@src/assets/images';
-import CustomText from '@src/components/CustomText';
 import { useTheme } from '@src/theme/ThemeContext';
-import CustomInput from '@src/components/CustomInput';
 import { STRINGS } from '@src/constants/Strings';
-import PasswordInput from '@src/components/PasswordInput';
-import CustomButton from '@src/components/CustomButton';
 import { Fonts } from '@src/theme/GlobalStyle';
 import { useTranslation } from 'react-i18next';
-import { useSnackbar } from '@src/components/SnackbarProvider';
+import { useRef, useState } from 'react';
+import * as React from 'react';
 
 const SigninScreen = ({ navigation }) => {
   const { colors } = useTheme();
@@ -26,18 +28,16 @@ const SigninScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const passwordRef = useRef(null);
-  const {show}= useSnackbar();
-  const handleSignIn=()=>{
-    if (!email){
-      show("Email Is Required")
+  const { show } = useSnackbar();
+  const handleSignIn = () => {
+    if (!email) {
+      show('Email Is Required');
+    } else if (!password) {
+      show('Password Is Required');
+    } else {
+      show('Sign In Done');
     }
-    else if (!password){
-      show("Password Is Required")
-    }
-    else {
-      show("Sign In Done")
-    }
-  }
+  };
 
   return (
     <KeyboardAvoidingView
@@ -106,14 +106,14 @@ const SigninScreen = ({ navigation }) => {
               onPress={() => {
                 handleSignIn();
               }}
-              title='SignIn'
+              title="SignIn"
               type="primary"
             />
           </View>
 
           <View style={styles.DontHave}>
             <CustomText
-              style={[Fonts.heading, { color: colors.text, marginRight:5, }]}
+              style={[Fonts.heading, { color: colors.text, marginRight: 5 }]}
               stringKey="DontHaveAccount"
             />
             <TouchableOpacity
@@ -129,39 +129,6 @@ const SigninScreen = ({ navigation }) => {
                   Fonts.F18,
                   {
                     color: colors.accent,
-                  },
-                ]}
-              />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.termsContainer}>
-            <CustomText
-              style={[Fonts.heading, { color: colors.text }]}
-              stringKey="AgreeOur"
-            />
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
-              <CustomText
-                stringKey="TermsOfService"
-                style={[
-                  Fonts.heading,
-                  ,
-                  {
-                    color: colors.accent,
-                    marginTop: 5,
-                  },
-                ]}
-              />
-            </TouchableOpacity>
-            <Text style={[styles.And, { color: colors.text }]}> {t("And")} </Text>
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={() => {}}>
-              <CustomText
-                stringKey="PrivacyPolicy"
-                style={[
-                  Fonts.heading,
-
-                  {
-                    color: colors.accent,
-                    marginTop: 5,
                   },
                 ]}
               />
@@ -191,11 +158,10 @@ const styles = StyleSheet.create({
   },
   SignContainer: {
     flex: 0.1,
-    marginTop:10,
+    marginTop: 10,
   },
   InputContainers: {
     flex: 0.1,
-
   },
   PasswordContainer: {
     marginTop: 25,

@@ -1,8 +1,5 @@
-
-import { useTheme } from '@src/theme/ThemeContext';
-import React, {createContext, useContext, useState, useRef} from 'react';
-import {Animated, View, Text, TouchableOpacity, StyleSheet} from 'react-native';
-
+import React, { createContext, useContext, useState, useRef } from 'react';
+import { Animated, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
 type SnackbarContextType = {
   show: (
@@ -17,7 +14,6 @@ const SnackbarContext = createContext<SnackbarContextType | undefined>(
 );
 
 export const useSnackbar = () => {
-  const {colors} = useTheme();
   const context = useContext(SnackbarContext);
   if (!context) {
     throw new Error('useSnackbar must be used within a SnackbarProvider');
@@ -25,7 +21,7 @@ export const useSnackbar = () => {
   return context;
 };
 
-export const SnackbarProvider: React.FC<{children: React.ReactNode}> = ({
+export const SnackbarProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -79,18 +75,24 @@ export const SnackbarProvider: React.FC<{children: React.ReactNode}> = ({
   };
 
   return (
-    <SnackbarContext.Provider value={{show}}>
+    <SnackbarContext.Provider value={{ show }}>
       {children}
       {isVisible && (
         <Animated.View
-          style={[styles.container, {transform: [{translateY}], opacity},{backgroundColor: '#0F7FFF'}]}>
+          style={[
+            styles.container,
+            { transform: [{ translateY }], opacity },
+            { backgroundColor: '#0F7FFF' },
+          ]}
+        >
           <Text style={styles.messageText}>{message}</Text>
           {actionText && (
             <TouchableOpacity
               onPress={() => {
                 onActionPress && onActionPress();
                 hide();
-              }}>
+              }}
+            >
               <Text style={styles.actionText}>{actionText}</Text>
             </TouchableOpacity>
           )}
@@ -106,7 +108,7 @@ const styles = StyleSheet.create({
     top: 50,
     left: 20,
     right: 20,
-    
+
     padding: 16,
     borderRadius: 8,
     flexDirection: 'row',
@@ -117,7 +119,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 5,
   },
-  messageText: {fontSize: 16, color: '#fff'},
+  messageText: { fontSize: 16, color: '#fff' },
   actionText: {
     marginLeft: 8,
     fontSize: 14,

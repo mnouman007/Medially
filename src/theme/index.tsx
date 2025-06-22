@@ -1,9 +1,4 @@
-import colors from "../theme/colors";
-import appStyle from "./GlobalStyle";
- 
+import colors from '../theme/colors';
+import appStyle from './GlobalStyle';
 
-
-export  {
-    colors ,
-    appStyle,
-}
+export { colors, appStyle };

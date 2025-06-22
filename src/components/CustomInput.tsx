@@ -1,14 +1,7 @@
-import {
-  StyleSheet,
-  TextInput,
-  TextInputProps,
-  View,
-  ViewStyle,
-  Text,
-} from 'react-native';
-import React from 'react';
+import { StyleSheet, TextInput, View, ViewStyle, Text } from 'react-native';
 import { useTheme } from '@src/theme/ThemeContext';
 import { useTranslation } from 'react-i18next';
+import * as React from 'react';
 
 interface InputText {
   onChange?: (text: string) => void;
@@ -21,7 +14,7 @@ interface InputText {
   ClearInput?: () => void;
   reference?: React.RefObject<TextInput>;
   returnkeytype?: 'done' | 'go' | 'next' | 'search' | 'send';
-  onsubmitediting?: TextInputProps['onsubmitediting'];
+  onsubmitediting?: () => void;
   Inputstyle?: ViewStyle;
   multiline?: boolean;
   type?: string;
@@ -35,10 +28,8 @@ const CustomInput: React.FC<InputText> = ({
   onChange,
   placeholder,
   keyboardtype,
-  ClearIcon,
   isSecure = false,
   containerstyle,
-  ClearInput,
   reference,
   returnkeytype,
   onsubmitediting,
@@ -53,7 +44,9 @@ const CustomInput: React.FC<InputText> = ({
     <View>
       {type === 'email' ? (
         <>
-          <Text style={[styles.heading, { color: colors.text }]}>{t(title)}</Text>
+          <Text style={[styles.heading, { color: colors.text }]}>
+            {t(title)}
+          </Text>
           <View
             style={[
               styles.Container,
@@ -81,7 +74,9 @@ const CustomInput: React.FC<InputText> = ({
         </>
       ) : (
         <>
-          <Text style={[styles.heading, { color: colors.text }]}>{t(title)}</Text>
+          <Text style={[styles.heading, { color: colors.text }]}>
+            {t(title)}
+          </Text>
           <View style={[styles.passwordContainer, containerstyle]}>
             <TextInput
               style={[styles.input, Inputstyle]}
