@@ -25,8 +25,19 @@ import {
   VerifiedScreen,
   OTPScreen,
 } from '@src/screens/Auth';
+import {
+  FacebookScreen, 
+  XScreen, 
+  RedditScreen, 
+  LinkedinScreen, 
+  YoutubeScreen, 
+  FilterScreen,
+  PostDetailScreen
+} from '@src/screens/Home'
 import './src/Language/i18n';
 import * as React from 'react';
+import BottomTabNavigation from '@src/navigation/bottomTabs/BottomTabNavigation';
+
 
 const Stack = createNativeStackNavigator();
 
@@ -44,6 +55,11 @@ const App = () => {
             ref={ref => NavigationService.setTopLevelNavigator(ref)}
           >
             <Stack.Navigator screenOptions={{ headerShown: false }}>
+               
+               <Stack.Screen
+                name={STRINGS.BottomTabBar}
+                component={BottomTabNavigation}
+              />
               <Stack.Screen
                 name={STRINGS.SplashScreen}
                 component={SplashScreen}
@@ -103,6 +119,35 @@ const App = () => {
                 name={STRINGS.BadgesScreen}
                 component={BadgesScreen}
               />
+               <Stack.Screen
+                name={STRINGS.FacebookScreen}
+                component={FacebookScreen}
+              />
+               <Stack.Screen
+                name={STRINGS.XScreen}
+                component={XScreen}
+              />
+               <Stack.Screen
+                name={STRINGS.RedditScreen}
+                component={RedditScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.LinkedinScreen}
+                component={LinkedinScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.YoutubeScreen}
+                component={YoutubeScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.FilterScreen}
+                component={FilterScreen}
+              />
+              <Stack.Screen
+                name={STRINGS.PostDetailScreen}
+                component={PostDetailScreen}
+              />
+              
             </Stack.Navigator>
           </NavigationContainer>
         </GestureHandlerRootView>

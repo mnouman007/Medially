@@ -1,4 +1,4 @@
-import { Alert, Image, StyleSheet, TouchableOpacity, View } from 'react-native'
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import { useTheme } from '@src/theme/ThemeContext'
 import Header from '@src/components/Header';

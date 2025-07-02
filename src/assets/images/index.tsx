@@ -27,6 +27,28 @@ export default  {
   Location: require('../images/Location.png'),
   Notification: require('../images/Notification.png'),
   AllSet: require('../images/Allset.png'),
+  FilterIcon:require('../images/FilterIcon.png'),
+  facebookIcon:require('../images/FacebookSmall.png'),
+  XIcon:require('../images/XSmall.png'),
+  RedditIcon:require('../images/RedditSmall.png'),
+  LinkedinIcon:require('../images/LinkedinSmall.png'),
+  YoutubeIcon:require('../images/YoutubeSmall.png'),
+  ProfileOne:require('../images/ProfileOne.png'),
+  VerifiedIcon:require('../images/Verified.png'),
+  FilterWhite:require('../images/FilterWhite.png'),
+  AnalyticsIcon:require('../images/Analytics.png'),
+  CalenderIcon:require('../images/calender.png'),
+  MessageBox:require('../images/MessageBox.png'),
+  fbIcon:require('../images/fb.png'),
+  instaIcon:require('../images/insta.png'),
+  EditIcon:require('../images/EditIcon.png'),
+  facebookCircle:require('../images/facebookCircle.png'),
+  InstagramCircle:require('../images/InstagramCircle.png'),
+  LinkedinCircle:require('../images/LinkedinCircle.png'),
+  XCircle:require('../images/XCircle.png'),
+  youtubeCircle:require('../images/youtubeCircle.png'),
+
+  
   
 
   //flags
@@ -55,6 +77,25 @@ export default  {
   VeryLow: require('../images/VeryLow.png'),
   Mixed: require('../images/Mixed.png'),
   VeryHigh: require('../images/VeryHigh.png'),
+
+  // BottomTabBar
+  HomeIcon: require('../images/Home.png'),
+  MessageIcon: require('../images/MessageIcon.png'),
+  ExploreIcon: require('../images/Explore.png'),
+  SearchIcon: require('../images/Search.png'),
+  AvatarIcon: require('../images/Avatar.png'),
+
+  //posts
+
+  postOne: require('../images/postOne.png'),
+  postTwo: require('../images/PostTwo.png'),
+  postThree: require('../images/PostThree.png'),
+  postFour: require('../images/PostFour.png'),
+  postFive: require('../images/PostFive.png'),
+  postSix: require('../images/PostSix.png'),
+  postSeven: require('../images/PostSeven.png'),
+  postEight: require('../images/PostEight.png'),
+
 
 
   

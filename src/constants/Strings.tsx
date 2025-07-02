@@ -3,7 +3,6 @@ export const STRINGS = {
   SplashScreen: 'SplashScreen',
   SigninScreen: 'SigninScreen',
   SignUpScreen: 'SignUpScreen',
-  HomeScreen: 'HomeScreen',
   OTPScreen: 'OTPScreen',
   VerifiedScreen: 'VerifiedScreen',
   WelcomeScreen:'WelcomeScreen',
@@ -16,5 +15,20 @@ export const STRINGS = {
   AllSetScreen:'AllSetScreen',
   BadgesScreen:'BadgesScreen',
   SourceScreen:'SourceScreen',
+  BottomTabBar:"BottomTabBar",
+  HomeScreen:'HomeScreen',
+  ExploreScreen:'ExploreScreen',
+  MessageScreen:'MessageScreen',
+  SearchScreen:'SearchScreen',
+  ProfileScreen:'ProfileScreen',
+  FacebookScreen:"FacebookScreen",
+  XScreen:'XScreen',
+  RedditScreen:'RedditScreen',
+  LinkedinScreen:'LinkedinScreen',
+  YoutubeScreen:'YoutubeScreen',
+  FilterScreen:'FilterScreen',
+  PostDetailScreen:'PostDetailScreen',
+
+  
 };
 
