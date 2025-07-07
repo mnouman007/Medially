@@ -42,7 +42,7 @@ const RenderItem = ({ item, colors, styles, Fonts }: any) => {
 };
 
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={{flex:1,paddingHorizontal:16,}}>
+    <ScrollView showsVerticalScrollIndicator={false} style={{flex:1,paddingHorizontal:16, }}>
      <View style={styles.PageContainer}>
                 <View style={[styles.ChartContainer, { backgroundColor: 'rgba(219, 39, 119, 0.1)' }]}>
                    <Feather name="mouse-pointer" size={24} color={'rgba(147, 51, 234, 0.4)'} />
@@ -71,8 +71,11 @@ export default ClicksOnPageComponent
 const styles = StyleSheet.create({
  analyticsContainer: {
   backgroundColor: '#0F172A',
+  marginBottom:30,
   padding: 16,
   borderRadius: 16,
+  paddingBottom:30,
+
   
 },
 

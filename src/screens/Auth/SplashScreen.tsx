@@ -9,7 +9,7 @@ const SplashScreen = ({ navigation }) => {
   const { colors } = useTheme();
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigation.navigate(STRINGS.SigninScreen);
+      navigation.replace(STRINGS.SigninScreen);
     }, 2000);
     return () => clearTimeout(timer);
   }, [navigation]);

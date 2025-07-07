@@ -119,7 +119,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#0F172A',
     padding: 16,
     borderRadius: 16,
-    marginVertical: 16,
+    marginTop: 16,
+    marginBottom:30,
   },
   PageContainer: {
     flexDirection: 'row',

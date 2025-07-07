@@ -35,7 +35,7 @@ const SigninScreen = ({ navigation }) => {
     } else if (!password) {
       show('Password Is Required');
     } else {
-      show('Sign In Done');
+    navigation.replace(STRINGS.BottomTabBar)
     }
   };
 

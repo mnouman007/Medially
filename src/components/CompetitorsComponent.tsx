@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   iconContainer: {
-    padding: 16,
+    padding: 12,
     borderRadius: 12,
     marginRight: 15,
     backgroundColor: 'rgb(58,29,32)',
@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#0F172A',
     padding: 16,
     borderRadius: 16,
-    marginVertical: 16,
+    marginTop: 16,
+    marginBottom:30,
   },
   card: {
     backgroundColor: 'rgba(31, 41, 55, 0.3)',
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   iconWrapper: {
-    padding:16,
+    padding:12,
     borderRadius: 12,
     backgroundColor: 'rgb(58,29,32)',
     marginRight: 12,

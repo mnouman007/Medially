@@ -3,7 +3,7 @@ import React from 'react'
 
 const ExploreScreen = () => {
   return (
-    <View>
+    <View style={styles.Main}>
       <Text>ExploreScreen</Text>
     </View>
   )
@@ -11,4 +11,10 @@ const ExploreScreen = () => {
 
 export default ExploreScreen
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  Main:{
+     flex:1,
+    alignItems:'center',
+    justifyContent:'center',
+  }
+})

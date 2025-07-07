@@ -55,15 +55,17 @@ const App = () => {
             ref={ref => NavigationService.setTopLevelNavigator(ref)}
           >
             <Stack.Navigator screenOptions={{ headerShown: false }}>
-               
-               <Stack.Screen
+                 <Stack.Screen
                 name={STRINGS.BottomTabBar}
                 component={BottomTabNavigation}
               />
-              <Stack.Screen
+               
+                 <Stack.Screen
                 name={STRINGS.SplashScreen}
                 component={SplashScreen}
               />
+            
+            
               <Stack.Screen
                 name={STRINGS.SigninScreen}
                 component={SigninScreen}

@@ -1,4 +1,4 @@
-import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import { useTheme } from '@src/theme/ThemeContext'
 import images from '@src/assets/images';
@@ -36,6 +36,7 @@ const handleLike = (id) => {
 
 
   return (
+    <ScrollView showsVerticalScrollIndicator={false}>
     <View style={[styles.Main,{backgroundColor:colors.background}]}>
      <FlatList
              data={data}
@@ -149,6 +150,7 @@ const handleLike = (id) => {
            />
 
     </View>
+    </ScrollView>
   )
 }
 
